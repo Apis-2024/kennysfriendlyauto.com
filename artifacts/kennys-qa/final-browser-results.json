@@ -1,0 +1,83 @@
+{
+  "pages": [
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/"
+    },
+    {
+      "forms": 1,
+      "h1": true,
+      "overflow": false,
+      "path": "/inventory"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/inventory/2020-porsche-macan-s"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/about"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/our-team"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/contact"
+    },
+    {
+      "forms": 1,
+      "h1": true,
+      "overflow": false,
+      "path": "/trade-in"
+    },
+    {
+      "forms": 1,
+      "h1": true,
+      "overflow": false,
+      "path": "/nationwide-delivery"
+    },
+    {
+      "forms": 1,
+      "h1": true,
+      "overflow": false,
+      "path": "/warranty"
+    },
+    {
+      "forms": 1,
+      "h1": true,
+      "overflow": false,
+      "path": "/guarantee"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/privacy-policy"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/cookie-policy"
+    },
+    {
+      "forms": 0,
+      "h1": true,
+      "overflow": false,
+      "path": "/terms"
+    }
+  ],
+  "console": []
+}

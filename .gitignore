@@ -1,0 +1,44 @@
+*.log
+.DS_Store
+.env
+.env.carsforlessct
+.env.backup
+.env.backup.*
+.env.identity-backup-*
+.env.identity-patch-*
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.aws
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Python deployment-test bytecode
+__pycache__/
+
+# Local deployment configuration
+.env.deploy
+
+# Private inventory input document (contains internal source notes and prices)
+/database/imports/selective-vehicles.csv
+
+# Prepared inventory is delivered separately by deploy --seed, never through Git.
+/public/import-vehicles/

@@ -1,0 +1,86 @@
+[
+  {
+    "h1": "Good cars.Friendlybeginnings.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/"
+  },
+  {
+    "h1": "Find your kind of car.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/inventory"
+  },
+  {
+    "h1": "A good drive.A friendly start.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/about"
+  },
+  {
+    "h1": "A car search. A human connection.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/our-team"
+  },
+  {
+    "h1": "It starts with a hello.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/contact"
+  },
+  {
+    "h1": "A new chapter for your current car.",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/trade-in"
+  },
+  {
+    "h1": "Let’s Talk About the Journey",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/nationwide-delivery"
+  },
+  {
+    "h1": "Warranty Information",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/warranty"
+  },
+  {
+    "h1": "Purchase & Return Information",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/guarantee"
+  },
+  {
+    "h1": "Privacy Policy",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/privacy-policy"
+  },
+  {
+    "h1": "Cookie Policy",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/cookie-policy"
+  },
+  {
+    "h1": "Terms of Service",
+    "missingImages": 0,
+    "oldBrand": false,
+    "overflow": false,
+    "path": "/terms"
+  }
+]
