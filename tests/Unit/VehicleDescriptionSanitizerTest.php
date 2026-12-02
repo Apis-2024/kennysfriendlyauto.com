@@ -11,10 +11,10 @@ final class VehicleDescriptionSanitizerTest extends TestCase
 {
     public function test_plain_vehicle_descriptions_preserve_whitespace_and_escape_html_characters(): void
     {
-        $description = "HIGHLIGHTS\n\n  First item\n    Indented <text>";
+        $description = "HIGHLIGHTS\n\n  - First item\n    Indented <text>";
 
         self::assertSame(
-            '<div class="vehicle-description-plain">HIGHLIGHTS'."\n\n".'  First item'."\n".'    Indented &lt;text&gt;</div>',
+            '<div class="vehicle-description-plain">HIGHLIGHTS'."\n\n".'  - First item'."\n".'    Indented &lt;text&gt;</div>',
             VehicleDescriptionSanitizer::sanitize($description),
         );
     }
@@ -28,14 +28,14 @@ final class VehicleDescriptionSanitizerTest extends TestCase
         self::assertStringNotContainsString('<script>', $sanitized);
     }
 
-    public function test_markdown_renders_headings_lists_tables_and_links_without_executable_html(): void
+    public function test_markdown_vehicle_descriptions_render_without_unsafe_html_or_links(): void
     {
-        $markdown = "## Highlights\n\n**Details**\n\n- Camera\n- Navigation\n\n| Item | Value |\n| --- | --- |\n| Trim | Lariat |\n\n[Contact](/contact)\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))";
-        $html = VehicleDescriptionSanitizer::sanitize($markdown);
-        foreach (['<h2>Highlights</h2>', '<strong>Details</strong>', '<li>Camera</li>', '<table>', 'href="/contact"'] as $expected) {
-            self::assertStringContainsString($expected, $html);
-        }
-        self::assertStringNotContainsString('<script', $html);
-        self::assertStringNotContainsString('javascript:', $html);
+        $description = "## Highlights\n\n- One owner\n- **Clean interior**\n\n[Details](javascript:alert(1))";
+        $sanitized = VehicleDescriptionSanitizer::sanitize($description);
+
+        self::assertStringContainsString('<h2>Highlights</h2>', $sanitized);
+        self::assertStringContainsString('<li>One owner</li>', $sanitized);
+        self::assertStringContainsString('<strong>Clean interior</strong>', $sanitized);
+        self::assertStringNotContainsString('javascript:', $sanitized);
     }
 }

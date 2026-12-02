@@ -26,7 +26,6 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->brandName(fn (): string => config('site.name'))
             ->path('admin')
             ->login()
             ->colors([

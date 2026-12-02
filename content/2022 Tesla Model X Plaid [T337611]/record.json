@@ -1,0 +1,981 @@
+{
+  "vin": "7SAXCBE6XNF337611",
+  "stock": "T337611",
+  "condition": "U",
+  "year": 2022,
+  "make": "Tesla",
+  "model": "Model X",
+  "series": "Plaid",
+  "title": "2022 Tesla Model X Plaid",
+  "body": "4D Sport Utility",
+  "transmission": "1-Speed Automatic",
+  "drivetrain": "AWD",
+  "engine": "Electric Motor",
+  "fuel": "Electric",
+  "odometer": 110731,
+  "exteriorColor": "Pearl White Multi-Coat",
+  "interiorColor": "Black",
+  "msrp": null,
+  "price": 45490,
+  "priceDisplay": "$45,490",
+  "certified": false,
+  "inventoryDate": "10/09/2026",
+  "description": "6 seats HW384 Month 0 Down Options Available For Qualifying Credit and Vehicles! Services: - GPS tracking on every vehicle - Extended Vehicle Service Contract available to purchase Certified CUDL Dealership Certified Carfax Dealership Certified USAA Certified Lo-Jack Dealership Customer Services: - Indoor showroom for solo test drives - Free Carfax reports - Video Walk-Arounds Available for Every Vehicle - Financing: Immediate approvals, out-of-state options - Trade-Ins: Welcomed, top-dollar offers - Buy-back and exchange policies available - Enjoy peace of mind with your purchase! If you ever need to cancel any product or warranty youve purchased from us at Diplomat Motors, you can do so with no cancellation fees hassle-free and worry-free! -Charger not guaranteed with the purchase of this vehicle Contact Information: Diplomat Motors Call/Text: (503) 744-7450 By Appointment Monday-Friday: 9 AM - 6 PM Saturday: 10 AM - 6 PM Disclaimer: All vehicles subject to prior sale. We reserve the right to make changes without notice. We are not responsible for errors or omissions in online marketing. All prices exclude government fees and taxes, any dealer fees. We do not guarantee the provision of two keys for the vehicle listed.",
+  "features": [
+    "Navigation System",
+    "22 Speakers",
+    "Audio memory",
+    "Premium Audio System",
+    "Radio data system",
+    "Rear audio controls",
+    "Air Conditioning",
+    "Automatic temperature control",
+    "Front dual zone A/C",
+    "HVAC memory",
+    "Rear air conditioning",
+    "Rear window defroster",
+    "Memory seat",
+    "Power driver seat",
+    "Power steering",
+    "Power windows",
+    "Remote keyless entry",
+    "Steering wheel memory",
+    "Steering wheel mounted A/C controls",
+    "Steering wheel mounted audio controls",
+    "Adaptive suspension",
+    "Auto-leveling suspension",
+    "Four wheel independent suspension",
+    "Speed-sensing steering",
+    "Traction control",
+    "4-Wheel Disc Brakes",
+    "ABS brakes",
+    "Dual front impact airbags",
+    "Dual front side impact airbags",
+    "Front anti-roll bar",
+    "Knee airbag",
+    "Low tire pressure warning",
+    "Occupant sensing airbag",
+    "Overhead airbag",
+    "Rear anti-roll bar",
+    "Rear side impact airbag",
+    "Power Liftgate",
+    "Brake assist",
+    "Electronic Stability Control",
+    "Exterior Parking Camera Rear",
+    "Auto High-beam Headlights",
+    "Delay-off headlights",
+    "Front fog lights",
+    "Fully automatic headlights",
+    "Security system",
+    "Speed control",
+    "Auto-dimming door mirrors",
+    "Bumpers: body-color",
+    "Door auto-latch",
+    "Heated door mirrors",
+    "Power door mirrors",
+    "Spoiler",
+    "Auto tilt-away steering wheel",
+    "Auto-dimming Rear-View mirror",
+    "Compass",
+    "Driver door bin",
+    "Driver vanity mirror",
+    "Front reading lights",
+    "Garage door transmitter: Homelink",
+    "Heated steering wheel",
+    "Illuminated entry",
+    "Leather steering wheel",
+    "Outside temperature display",
+    "Passenger vanity mirror",
+    "Rear reading lights",
+    "Sport steering wheel",
+    "Telescoping steering wheel",
+    "Tilt steering wheel",
+    "Trip computer",
+    "3rd row seats: split-bench",
+    "6 Seat Interior",
+    "Front Bucket Seats",
+    "Front Center Armrest",
+    "Heated front seats",
+    "Heated rear seats",
+    "Power passenger seat",
+    "Premium Seat Trim",
+    "Split folding rear seat",
+    "Ventilated front seats",
+    "Passenger door bin",
+    "Alloy wheels",
+    "Wheels: 20\" Cyberstream",
+    "Rain sensing wipers",
+    "Speed-Sensitive Wipers",
+    "Variably intermittent wipers",
+    "Axle Ratio: TBD"
+  ],
+  "dealer": {
+    "name": "Diplomat Motors Inc",
+    "address": "3265 SW Sundial Ave",
+    "city": "Troutdale",
+    "postalCode": "97060",
+    "region": "OR"
+  },
+  "location": {
+    "name": "Troutdale",
+    "address": "3265 SW Sundial Ave",
+    "city": "Troutdale",
+    "region": "OR",
+    "postalCode": "97060"
+  },
+  "display_name": "2022 Tesla Model X Plaid [T337611]",
+  "source_url": "https://www.diplomatmotors.com/inventory/tesla/model-x/t337611/",
+  "source_video_url": "https://www.youtube.com/watch?v=Q5iJwgIvq5o",
+  "source_video_id": "Q5iJwgIvq5o",
+  "inventory_snapshot_at": "2026-11-18T03:01:07.682Z",
+  "checked_at": "2026-11-29T04:38:07.969085+00:00",
+  "source_photo_count": 45,
+  "removed_source_photos": [
+    1,
+    3,
+    10,
+    12
+  ],
+  "photos": [
+    {
+      "file": "001.jpg",
+      "source_photo": "002.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/46480ef5-af60-4b96-a570-f05f2310f400.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "961939958c6094bd645d18e134d150181143a5a1493d604a5a60b4fc70a74de7",
+      "bytes": 1464193
+    },
+    {
+      "file": "002.jpg",
+      "source_photo": "004.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/f192de48-b338-4790-b9cf-72c6086043ee.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "9a079e051684f39511b6030265b6a9337c8917730b5dda6dfa73a67d30c4a2ba",
+      "bytes": 1099404
+    },
+    {
+      "file": "003.jpg",
+      "source_photo": "005.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/99138b73-a2f1-4bd9-b641-ea0cdeaf83a7.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [
+        [
+          3343,
+          1350,
+          3620,
+          1600
+        ]
+      ],
+      "blur_polygon": [
+        [
+          854,
+          348
+        ],
+        [
+          914,
+          348
+        ],
+        [
+          914,
+          401
+        ],
+        [
+          854,
+          401
+        ]
+      ],
+      "sha256": "43f46b33a210ac3e0e6dbe4c6980b9c2a47345ed781aeaf6b40fe6d70deec6a6",
+      "bytes": 1679650
+    },
+    {
+      "file": "004.jpg",
+      "source_photo": "006.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/2e60bea6-328d-49cd-be88-f6fd9329d6cf.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [
+        [
+          1787,
+          1340,
+          2356,
+          1674
+        ]
+      ],
+      "blur_polygon": [
+        [
+          592.7,
+          419.7
+        ],
+        [
+          458.9,
+          418.5
+        ],
+        [
+          459.3,
+          345.5
+        ],
+        [
+          593.1,
+          346.6
+        ]
+      ],
+      "sha256": "385dfdddd26a181b05ea6b10443c5414d6beb4eab8d27aef3b814fb3af4ecccb",
+      "bytes": 1556745
+    },
+    {
+      "file": "005.jpg",
+      "source_photo": "007.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/b33cf3c7-9854-4f77-8d64-36fddd0dae0a.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [
+        [
+          692,
+          1326,
+          1088,
+          1635
+        ]
+      ],
+      "blur_polygon": [
+        [
+          265.3,
+          410.0
+        ],
+        [
+          180.9,
+          398.1
+        ],
+        [
+          186.6,
+          341.9
+        ],
+        [
+          271.0,
+          353.7
+        ]
+      ],
+      "sha256": "ccbc18fd296545c318f51c8952878b57dcb8dbda24b2634ac035992f0dfa47b9",
+      "bytes": 1656120
+    },
+    {
+      "file": "006.jpg",
+      "source_photo": "008.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/ffa3101c-9b3e-4b3e-8837-e6552131a060.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "538c5ca5b7f39926c1e93b9dbe55de06422cb418da771c67f2cc0f650b8ef66d",
+      "bytes": 1189278
+    },
+    {
+      "file": "007.jpg",
+      "source_photo": "009.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/7ff6bf9d-04dd-4531-a637-331026b06565.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "7ceeeeb8ce7967ff3d1681b4eb391db9467226c5666888a011ebbe20fec68a97",
+      "bytes": 1082013
+    },
+    {
+      "file": "008.jpg",
+      "source_photo": "011.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/70a78ad0-1705-4650-9892-0500d906b3b1.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "b7f76eb3d2219227874371e70b50500140fc9ac07bbdf6f89ca09ead55d69c0c",
+      "bytes": 1026010
+    },
+    {
+      "file": "009.jpg",
+      "source_photo": "013.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/c8b7c9dc-bb19-47a7-bbac-d7dbbd1e7a5b.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "b06e7bc49e887e4776b85020d61653f6a5690d128d1a929a439ccf386b474b98",
+      "bytes": 1433160
+    },
+    {
+      "file": "010.jpg",
+      "source_photo": "014.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/21745c0f-1a84-43b6-8071-ad5a211bbc8c.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "2d8a8fba6209e2b39ccd3cd12bf2b5aef1de36b4d3ccc25e304db8eee89dc0ac",
+      "bytes": 949424
+    },
+    {
+      "file": "011.jpg",
+      "source_photo": "015.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/1b9aad4a-10e7-4fa8-8891-28ae1441528d.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "32bfad30af69f529af4d93f0515558f13bf4c40a0c0f0ce3839cc130b8cfd6d4",
+      "bytes": 1373807
+    },
+    {
+      "file": "012.jpg",
+      "source_photo": "016.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/eb3c00a2-b971-4350-90b0-65fa75dbbe5d.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [
+        [
+          2565,
+          883,
+          2974,
+          1280
+        ]
+      ],
+      "blur_polygon": [
+        [
+          672.8,
+          319.8
+        ],
+        [
+          656.5,
+          253.8
+        ],
+        [
+          733.7,
+          229.4
+        ],
+        [
+          750.0,
+          295.4
+        ]
+      ],
+      "sha256": "85bb82cf459703de0a56c48679ba8ea1b272d462ff21f95ae9c16cb9657b4585",
+      "bytes": 1625284
+    },
+    {
+      "file": "013.jpg",
+      "source_photo": "017.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/4614346a-594f-4b7a-b37f-96fd915be728.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "fda68c7d5bdbdf5789cada4e382060171f0721341f6b8161e771e48cfca0026f",
+      "bytes": 1847911
+    },
+    {
+      "file": "014.jpg",
+      "source_photo": "018.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/8f349472-b9f8-4db0-b051-ef07e318a21f.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "65335443a21dcc9b244d091ad34ccd3f30a6a5a980fb95e132de19ce1fbffa57",
+      "bytes": 2048875
+    },
+    {
+      "file": "015.jpg",
+      "source_photo": "019.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/388250f7-b22e-4506-9a68-87d552ecedc6.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "e5032fdba2d4206dba3b1dc19cc28a4440a6d8711021b05c50d29200ce1853c1",
+      "bytes": 1600499
+    },
+    {
+      "file": "016.jpg",
+      "source_photo": "020.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/d78b54c8-8f25-4306-b99a-02f776b606ca.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "455511661f4dde8f374ec44ec0914b2805b73b1cf6e1d31245ac44fe8a4d8b28",
+      "bytes": 1703848
+    },
+    {
+      "file": "017.jpg",
+      "source_photo": "021.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/452f28f3-4b49-4876-bf10-028c66cc7322.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "b44a2db8055a77f6b59fd6b87178c82f088671a10b7fa84240574f25a7af427e",
+      "bytes": 1593019
+    },
+    {
+      "file": "018.jpg",
+      "source_photo": "022.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/7af5035f-94ff-44b4-8999-0786b970d39d.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "947a7b062283a7fb5ea658f86a174f6a356b4d69afab77a880b6c93f1d2f9040",
+      "bytes": 1423788
+    },
+    {
+      "file": "019.jpg",
+      "source_photo": "023.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/835ad0ff-2709-49d0-b660-0536ac42145b.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "db56a25b9446df4e5ef567f562563525d43e86de8adf434aace3f8b3a7676109",
+      "bytes": 1299206
+    },
+    {
+      "file": "020.jpg",
+      "source_photo": "024.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/5154b629-73b2-4c7b-9b75-2745c73b30ac.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "25ed0ae74362c412674d9f713fcfc59d9d73dddbaa223d11fe2e435f4f4cadd4",
+      "bytes": 1836200
+    },
+    {
+      "file": "021.jpg",
+      "source_photo": "025.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/72c9ab21-c20e-4fb2-857f-d01db7d9b33f.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "a60e6a0b1dae6d1cb45e9fb96bfb474243ea7baae7125dcced8106d7aa249b0e",
+      "bytes": 1943948
+    },
+    {
+      "file": "022.jpg",
+      "source_photo": "026.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/4a29fd13-7217-497a-84e8-c8ffd8629e9b.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "c3c9b41a6e05afc3fabde31480813e7f6bc42821c9375af6a6c7cf1638a62976",
+      "bytes": 884217
+    },
+    {
+      "file": "023.jpg",
+      "source_photo": "027.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/ff14febc-cea6-474e-a4d3-1210fcb97d07.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "ce60bf900a6af80126955be34e3b8ccf5f7acc1958cda92ff827d2d8e92e5106",
+      "bytes": 828476
+    },
+    {
+      "file": "024.jpg",
+      "source_photo": "028.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/98e43cd1-830b-4565-9c02-b0cbd67b902f.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "1969c1f03e5a28b92f5a61123cbbdae3837a40eabab45d3260e0fe6be4fff260",
+      "bytes": 1642285
+    },
+    {
+      "file": "025.jpg",
+      "source_photo": "029.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/015fd8f3-2d7a-43cb-bb2e-25d5b508c97a.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "74c9d5caf768a0b3846e5ba8a15ad0244ac1b1b2d1a06843fbcb501e9cb94040",
+      "bytes": 2010729
+    },
+    {
+      "file": "026.jpg",
+      "source_photo": "030.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/df7965d4-ed47-4eb5-a2ef-018ca5c400ee.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "eaa2747cda0b2cb0555ebbf55e68d1390a0ee536e24caa5a2be378216ea034e7",
+      "bytes": 2034581
+    },
+    {
+      "file": "027.jpg",
+      "source_photo": "031.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/0dd97991-47cd-4a24-b095-b6d8a09eeea6.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "a48fa062db97e960848620fc55e3975b79a1368c4efa932ace8f717d48580923",
+      "bytes": 1565891
+    },
+    {
+      "file": "028.jpg",
+      "source_photo": "032.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/939ed301-c05f-41cd-a329-8b4d50241a3c.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "31d40325d18b45b885de05b6e356face25db4f3741c7d76e5c1aad5fcc017428",
+      "bytes": 1342312
+    },
+    {
+      "file": "029.jpg",
+      "source_photo": "033.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/8da3ba74-df49-4869-a83a-58f35bc4daf2.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "114e4219aebed82bac7d8873f697ac9a3773e8bf9cdd4a1956911dd6f139e26b",
+      "bytes": 1736388
+    },
+    {
+      "file": "030.jpg",
+      "source_photo": "034.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/501087e4-fd90-49f6-867e-4b3754f3e5b6.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "d65f682b1e53995e7f8d0dccf6e296a1bfd67a7a9aef643ef0185ef30831f2c1",
+      "bytes": 1089771
+    },
+    {
+      "file": "031.jpg",
+      "source_photo": "035.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/c65feb08-fb32-4e33-b044-4dd7d24bf288.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "18c63609894c5174d3e4627512a69b563fbe66a6130b3830ecab07a1af1eca0d",
+      "bytes": 1682084
+    },
+    {
+      "file": "032.jpg",
+      "source_photo": "036.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/9fa62136-127a-42c2-9b84-0f950c03e940.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "9605032791364a23ef5a86a0a3ae08971ad72fb1025865ed80ed25e3d64b2642",
+      "bytes": 1517514
+    },
+    {
+      "file": "033.jpg",
+      "source_photo": "037.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/26a616a7-8574-4e74-883f-b5bd41e364ea.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "5ebdeeea203668c66ce5e242226c9f1ba3917c2fd31e776685e51d03e93f899a",
+      "bytes": 1468307
+    },
+    {
+      "file": "034.jpg",
+      "source_photo": "038.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/f6ece6e1-b43f-4241-bf9c-5bd0fadae362.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "b5527cf64f7a8498ea0a5fe777d3489622d96b1097fa19ac66f18f834864eed8",
+      "bytes": 1634402
+    },
+    {
+      "file": "035.jpg",
+      "source_photo": "039.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/35691b36-0b3f-422a-b4ae-c3a10dff69c1.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "107c95dc39251372495fdf5367e96004fa2efe27dc1e25c54a9074f32c3046c9",
+      "bytes": 1555358
+    },
+    {
+      "file": "036.jpg",
+      "source_photo": "040.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/0a26ffb9-b8aa-4706-8ee5-8dc8184d7c29.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "c9453d8df8a684584ccc51e724aeb5ee9e37358348191989f60ae8d4dbd744e2",
+      "bytes": 1342169
+    },
+    {
+      "file": "037.jpg",
+      "source_photo": "041.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/69a6f492-0c12-4815-bd19-2c0e6750b881.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "d7add323eafd676bf45352072618cd607878df1497927e0ea653922a0d212b22",
+      "bytes": 1587212
+    },
+    {
+      "file": "038.jpg",
+      "source_photo": "042.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/514f2086-0a3c-483f-870a-40e7aee16263.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "b81ead9f3226f1495ff291ba91f1ae2da6499d4c6c1edd2b8d10486c1846e7f6",
+      "bytes": 1246779
+    },
+    {
+      "file": "039.jpg",
+      "source_photo": "043.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/eccbda49-8dbe-49e0-8d56-372deccb8bfd.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "62799f0fc2d4ee5404fcfed10b5d27d259793b77b35af39a1576e116d372993c",
+      "bytes": 1260173
+    },
+    {
+      "file": "040.jpg",
+      "source_photo": "044.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/b874ee48-788e-4192-b9b0-c5e79024de77.jpeg",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "e3fc870d7bbfc32081ac086649494ebc39dc1e159b797362d7c1b289dadcdb42",
+      "bytes": 1151905
+    },
+    {
+      "file": "041.jpg",
+      "source_photo": "045.jpg",
+      "source_url": "https://assets.cai-media-management.com/resize/4032x4032/common-vehicle-media/5a2cdcb5-f5aa-4a26-82a4-f203a0afdaa9.jpeg",
+      "source_size": [
+        2274,
+        1705
+      ],
+      "crop": null,
+      "blur_regions": [],
+      "blur_polygon": null,
+      "sha256": "05c23a07ba5860eaea9326d98f1e6848214acd5788947249f76ca3aa5728aec0",
+      "bytes": 448303
+    }
+  ],
+  "videos": [
+    {
+      "file": "001.mp4",
+      "source_url": "https://www.youtube.com/watch?v=Q5iJwgIvq5o",
+      "sha256": "0cf95ea64c392ed2c7f9094a3a92dbcb0410011aec36135197d313af11896515",
+      "bytes": 16805925
+    }
+  ],
+  "site_photos": [
+    {
+      "file": "001.jpg",
+      "source_photo": "002.jpg"
+    },
+    {
+      "file": "002.jpg",
+      "source_photo": "003.jpg"
+    },
+    {
+      "file": "003.jpg",
+      "source_photo": "004.jpg"
+    },
+    {
+      "file": "004.jpg",
+      "source_photo": "005.jpg"
+    },
+    {
+      "file": "005.jpg",
+      "source_photo": "006.jpg"
+    },
+    {
+      "file": "006.jpg",
+      "source_photo": "007.jpg"
+    },
+    {
+      "file": "007.jpg",
+      "source_photo": "008.jpg"
+    },
+    {
+      "file": "008.jpg",
+      "source_photo": "009.jpg"
+    },
+    {
+      "file": "009.jpg",
+      "source_photo": "010.jpg"
+    },
+    {
+      "file": "010.jpg",
+      "source_photo": "011.jpg"
+    },
+    {
+      "file": "011.jpg",
+      "source_photo": "012.jpg"
+    },
+    {
+      "file": "012.jpg",
+      "source_photo": "013.jpg"
+    },
+    {
+      "file": "013.jpg",
+      "source_photo": "014.jpg"
+    },
+    {
+      "file": "014.jpg",
+      "source_photo": "015.jpg"
+    },
+    {
+      "file": "015.jpg",
+      "source_photo": "016.jpg"
+    },
+    {
+      "file": "016.jpg",
+      "source_photo": "017.jpg"
+    },
+    {
+      "file": "017.jpg",
+      "source_photo": "018.jpg"
+    },
+    {
+      "file": "018.jpg",
+      "source_photo": "019.jpg"
+    },
+    {
+      "file": "019.jpg",
+      "source_photo": "020.jpg"
+    },
+    {
+      "file": "020.jpg",
+      "source_photo": "021.jpg"
+    },
+    {
+      "file": "021.jpg",
+      "source_photo": "022.jpg"
+    },
+    {
+      "file": "022.jpg",
+      "source_photo": "023.jpg"
+    },
+    {
+      "file": "023.jpg",
+      "source_photo": "024.jpg"
+    },
+    {
+      "file": "024.jpg",
+      "source_photo": "025.jpg"
+    },
+    {
+      "file": "025.jpg",
+      "source_photo": "026.jpg"
+    },
+    {
+      "file": "026.jpg",
+      "source_photo": "029.jpg"
+    },
+    {
+      "file": "027.jpg",
+      "source_photo": "030.jpg"
+    },
+    {
+      "file": "028.jpg",
+      "source_photo": "031.jpg"
+    },
+    {
+      "file": "029.jpg",
+      "source_photo": "032.jpg"
+    },
+    {
+      "file": "030.jpg",
+      "source_photo": "033.jpg"
+    },
+    {
+      "file": "031.jpg",
+      "source_photo": "034.jpg"
+    },
+    {
+      "file": "032.jpg",
+      "source_photo": "035.jpg"
+    },
+    {
+      "file": "033.jpg",
+      "source_photo": "036.jpg"
+    },
+    {
+      "file": "034.jpg",
+      "source_photo": "037.jpg"
+    },
+    {
+      "file": "035.jpg",
+      "source_photo": "038.jpg"
+    },
+    {
+      "file": "036.jpg",
+      "source_photo": "039.jpg"
+    },
+    {
+      "file": "037.jpg",
+      "source_photo": "040.jpg"
+    }
+  ],
+  "site_exclusions": {
+    "mileage": [
+      "001.jpg",
+      "027.jpg",
+      "028.jpg"
+    ],
+    "documents": [],
+    "vin": [
+      "041.jpg"
+    ]
+  },
+  "listing_status": "unavailable_on_2026-11-29; retained reviewed archive from 2026-11-18"
+}

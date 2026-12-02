@@ -107,20 +107,6 @@ final class Vehicle extends Model
         return number_format($this->mileage).' mi';
     }
 
-    public function getPublicMileageAttribute(): ?string
-    {
-        return config('inventory.dealer_data_verified') && $this->mileage !== null
-            ? $this->formatted_mileage : null;
-    }
-
-    public function getPublicStockNumberAttribute(): ?string
-    {
-        $stock = ltrim(trim((string) $this->stock_number), "# \t\n\r");
-
-        return config('inventory.dealer_data_verified') && $stock !== ''
-            && ! preg_match('/^(?:SW|MSM|SELECTIVE|CFL)/i', $stock) ? $stock : null;
-    }
-
     public function getMainImageUrlAttribute(): string
     {
         if ($this->main_image === null || $this->main_image === '') {
@@ -165,7 +151,7 @@ final class Vehicle extends Model
         $variantPath = str_replace('/large/', "/{$variant}/", $this->main_image);
 
         if (str_starts_with($this->main_image, 'images/')) {
-            return asset(is_file(public_path($variantPath)) ? $variantPath : $this->main_image);
+            return is_file(public_path($variantPath)) ? asset($variantPath) : $this->main_image_url;
         }
 
         if (Storage::disk('public')->exists($variantPath)) {

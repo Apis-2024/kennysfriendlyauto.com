@@ -93,7 +93,7 @@ final readonly class LeadSubmissionService
                 $submission->update([
                     'status' => 'accepted',
                     'meta_event' => $event,
-                    'capi_payload' => $event['marketing_consent_at_event']
+                    'capi_payload' => ($event['meta_language_eligible'] ?? false) && ($event['marketing_consent_at_event'] ?? false)
                         ? $this->capi->leadPayload($request, $id, $formType, [...$leadData, 'content_name' => $leadData['content_name'] ?? LeadFormType::label($formType)]) : null,
                 ]);
                 $this->deliverMeta($request, $submission);
@@ -116,6 +116,7 @@ final readonly class LeadSubmissionService
             try {
                 $submission->refresh();
                 if ($submission->status === 'accepted' && ! $submission->capi_sent_at
+                    && $this->metaLanguageEligible($submission)
                     && ($submission->meta_event['marketing_consent_at_event'] ?? false)
                     && PrivacyConsent::allowsMarketing($request) && $submission->capi_payload) {
                     if ($this->capi->deliver($submission->capi_payload) === MetaDeliveryStatus::Accepted) {
@@ -135,12 +136,12 @@ final readonly class LeadSubmissionService
     private function receiptEvent(Request $request, LeadSubmission $submission): array
     {
         $event = $submission->meta_event ?? [];
-        if (($event['marketing_consent_at_event'] ?? false) && PrivacyConsent::allowsMarketing($request)) {
+        $event['meta_language_eligible'] = $this->metaLanguageEligible($submission);
+        if ($event['meta_language_eligible'] && ($event['marketing_consent_at_event'] ?? false)
+            && PrivacyConsent::allowsMarketing($request)) {
             $submission->loadMissing('lead');
             if ($submission->lead) {
                 $userData = $submission->capi_payload['data'][0]['user_data'] ?? [];
-                // Only the same-session response includes contact values. They are
-                // read from the saved Lead and never persisted in public metadata.
                 $event['receipt_data'] = [
                     'email' => $submission->lead->email ?? '',
                     'phone' => $submission->lead->phone ?? '',
@@ -158,5 +159,17 @@ final readonly class LeadSubmissionService
         }
 
         return $event;
+    }
+
+    private function metaLanguageEligible(LeadSubmission $submission): bool
+    {
+        $submission->loadMissing('lead');
+        $event = $submission->meta_event ?? [];
+        if (array_key_exists('meta_language_eligible', $event)) {
+            return $event['meta_language_eligible'] === true;
+        }
+        $payload = $submission->lead?->payload ?? [];
+
+        return ($payload['preferred_contact_language'] ?? null) === 'English';
     }
 }

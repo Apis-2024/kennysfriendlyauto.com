@@ -42,18 +42,16 @@ final class ImportRealVehicleInventoryCommand extends Command
 
     public function handle(): int
     {
-        if ($this->option('clean')) {
-            $this->error('Legacy --clean is disabled. Use inventory:replace with a confirmed plan.');
-
-            return self::FAILURE;
-        }
-
         $source = rtrim((string) $this->argument('source'), DIRECTORY_SEPARATOR);
 
         if (! File::isDirectory($source)) {
             $this->error(sprintf('Source directory does not exist: %s', $source));
 
             return self::FAILURE;
+        }
+
+        if ((bool) $this->option('clean')) {
+            $this->cleanInventory();
         }
 
         $txtFiles = collect(File::files($source))
@@ -108,7 +106,7 @@ final class ImportRealVehicleInventoryCommand extends Command
                 return self::FAILURE;
             }
 
-            $stockNumber = 'A20'.str_pad((string) $prefix, 2, '0', STR_PAD_LEFT);
+            $stockNumber = 'MS'.str_pad((string) $prefix, 4, '0', STR_PAD_LEFT);
             $slug = Str::slug($vehicle['title'].'-'.$stockNumber);
             $quality = (int) $this->option('quality');
             $defaultPrice = (int) $this->option('default-price');
@@ -136,7 +134,7 @@ final class ImportRealVehicleInventoryCommand extends Command
                     'vehicle_model_id' => $model->id,
                     'name' => $vehicle['title'],
                     'slug' => $slug,
-                    'vin' => $vehicle['vin'],
+                    'vin' => null,
                     'year' => $vehicle['year'],
                     'price' => $defaultPrice,
                     'price_on_request' => $defaultPrice <= 0,
@@ -180,6 +178,15 @@ final class ImportRealVehicleInventoryCommand extends Command
         $this->info(sprintf('Done. Vehicles imported: %d', $imported));
 
         return self::SUCCESS;
+    }
+
+    private function cleanInventory(): void
+    {
+        VehicleImage::query()->delete();
+        Vehicle::query()->delete();
+        Storage::disk('public')->deleteDirectory('vehicles');
+
+        $this->warn('Existing vehicles, vehicle images, and processed vehicle files were deleted.');
     }
 
     private function parseVehicleFile(string $path): array

@@ -4,17 +4,19 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite",
-        "test": "node --test tests/Frontend/*.test.js"
+        "test": "node --test --test-isolation=none tests/Frontend/*.test.js",
+        "test:e2e": "playwright test",
+        "dev": "vite"
     },
     "dependencies": {
-        "@inertiajs/vue3": "^3.0.0",
         "@inertiajs/vite": "^3.0.0",
+        "@inertiajs/vue3": "^3.0.0",
         "photoswipe": "^5.4.4",
         "swiper": "^12.0.0",
         "vue": "^3.5.0"
     },
     "devDependencies": {
+        "@playwright/test": "^1.65.1",
         "@tailwindcss/forms": "^0.5.11",
         "@tailwindcss/vite": "^4.0.0",
         "@vitejs/plugin-vue": "^6.0.0",

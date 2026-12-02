@@ -13,7 +13,7 @@ final class DatabaseSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            throw new \RuntimeException('Demo DatabaseSeeder is forbidden in production. Use inventory:seed-production --force.');
+            throw new \RuntimeException('DatabaseSeeder contains demo fixture data and cannot run in production.');
         }
 
         User::query()->updateOrCreate(

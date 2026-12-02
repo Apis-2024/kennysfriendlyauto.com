@@ -37,8 +37,7 @@ final class ContactController extends Controller
             $validated['vehicle_year'] = $vehicle->year;
             $validated['vehicle_make'] = $vehicle->make?->name;
             $validated['vehicle_model'] = $vehicle->vehicleModel?->name;
-            $validated['stock_number'] = $vehicle->public_stock_number;
-            $validated['vin'] = $vehicle->vin;
+            $validated['stock_number'] = $vehicle->stock_number;
             $validated['vehicle_url'] = url('/inventory/'.$vehicle->slug);
             $validated['subject'] = 'Vehicle inquiry: '.$vehicle->name;
         }
@@ -56,7 +55,7 @@ final class ContactController extends Controller
             'page_type' => $vehicle ? 'vehicle_detail' : ($pagePath === '/' ? 'home' : 'contact'),
             'vehicle_id' => $vehicle?->id,
             'content_name' => $vehicle?->name,
-            'stock_number' => $vehicle?->public_stock_number,
+            'stock_number' => $vehicle?->stock_number,
             'value' => $vehicle?->price_on_request ? null : $vehicle?->price,
             'currency' => $vehicle ? 'USD' : null,
             'event_source_url' => $validated['vehicle_url'] ?? $request->headers->get('referer'),

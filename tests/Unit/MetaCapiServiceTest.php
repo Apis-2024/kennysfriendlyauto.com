@@ -27,6 +27,7 @@ final class MetaCapiServiceTest extends TestCase
             Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
             '0eec5720-1fe2-4b45-a3a6-9e96b43f3ced',
             'contact',
+            ['preferred_contact_language' => 'English'],
         );
 
         Http::assertNothingSent();
@@ -55,8 +56,9 @@ final class MetaCapiServiceTest extends TestCase
             'phone' => '(607) 555-0100',
             'first_name' => 'Sam',
             'last_name' => 'Shopper',
+            'preferred_contact_language' => 'English',
             'source' => 'hero',
-            'event_source_url' => 'https://selectivewheelspa.com/contact?email=sam@example.test#private',
+            'event_source_url' => 'https://msautosales-ne.com/contact?email=sam@example.test#private',
         ]);
 
         Http::assertSent(function ($httpRequest) use ($eventId): bool {
@@ -77,7 +79,7 @@ final class MetaCapiServiceTest extends TestCase
                 && $event['user_data']['fbc'] === 'fb.1.123.click-id'
                 && $event['custom_data']['lead_type'] === 'form'
                 && $event['custom_data']['source'] === 'hero'
-                && $event['event_source_url'] === 'https://selectivewheelspa.com/contact'
+                && $event['event_source_url'] === 'https://msautosales-ne.com/contact'
                 && $httpRequest->data()['test_event_code'] === 'TEST123';
         });
     }
@@ -95,6 +97,7 @@ final class MetaCapiServiceTest extends TestCase
             Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
             '0eec5720-1fe2-4b45-a3a6-9e96b43f3ced',
             'contact',
+            ['preferred_contact_language' => 'English'],
         );
 
         Http::assertSentCount(3);
@@ -107,6 +110,7 @@ final class MetaCapiServiceTest extends TestCase
         $request = Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true), '_fbp' => 'bad-cookie']);
         app(MetaCapiService::class)->sendLead($request, 'accepted-event', 'vehicle_inquiry', [
             'email' => 'Sam@example.test', 'stock_number' => 'SW001', 'value' => 15000, 'currency' => 'USD',
+            'preferred_contact_language' => 'English',
             'message' => 'private message', 'vin' => 'PRIVATEVIN', 'credit_score_range' => 'Good',
         ]);
         Http::assertSentCount(1);
@@ -125,7 +129,7 @@ final class MetaCapiServiceTest extends TestCase
         $this->app->instance('env', 'production');
         config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'test-token', 'services.meta.capi_test_event_code' => 'TEST_ONLY']);
         Http::fake();
-        app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact');
+        app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact', ['preferred_contact_language' => 'English']);
         Http::assertNothingSent();
         $this->artisan('app:integrations:check')->assertFailed();
     }
@@ -136,7 +140,7 @@ final class MetaCapiServiceTest extends TestCase
         Http::fake(['graph.facebook.com/*' => Http::response(['events_received' => 1])]);
         $event = app(LeadTrackingService::class)->track(
             Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
-            'vehicle_inquiry', ['vehicle_id' => 9, 'value' => 15000, 'currency' => 'USD']
+            'vehicle_inquiry', ['vehicle_id' => 9, 'value' => 15000, 'currency' => 'USD', 'preferred_contact_language' => 'English']
         );
         $this->assertSame(['9'], $event['custom_data']['content_ids']);
         Http::assertSent(fn ($request) => $request['data'][0]['event_id'] === $event['event_id']
@@ -152,7 +156,7 @@ final class MetaCapiServiceTest extends TestCase
         $eventId = '00000000-0000-4000-8000-000000000004';
         $event = app(LeadTrackingService::class)->track(
             Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
-            $formType, ['event_id' => $eventId],
+            $formType, ['event_id' => $eventId, 'preferred_contact_language' => 'English'],
         );
         $this->assertSame('return_inquiry', $formType);
         $this->assertSame('return_inquiry', $event['form_type']);
@@ -180,7 +184,7 @@ final class MetaCapiServiceTest extends TestCase
         });
         $status = app(MetaCapiService::class)->sendLead(
             Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
-            '0eec5720-1fe2-4b45-a3a6-9e96b43f3ced', 'vehicle_inquiry', ['stock_number' => 'SYNTHETIC-001']
+            '0eec5720-1fe2-4b45-a3a6-9e96b43f3ced', 'vehicle_inquiry', ['stock_number' => 'SYNTHETIC-001', 'preferred_contact_language' => 'English']
         );
         $this->assertSame($expected, $status);
         $this->assertCount($attempts, $payloads);
@@ -208,10 +212,10 @@ final class MetaCapiServiceTest extends TestCase
     #[DataProvider('invalidConfigurationCases')]
     public function test_missing_or_invalid_configuration_never_sends(array $configuration): void
     {
-        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/576863b9473a', 'services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-test-token', 'services.meta.graph_api_version' => 'v25.0', ...$configuration]);
+        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/000000000000', 'services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-test-token', 'services.meta.graph_api_version' => 'v25.0', ...$configuration]);
         Http::preventStrayRequests();
         Http::fake();
-        $status = app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact');
+        $status = app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact', ['preferred_contact_language' => 'English']);
         $this->assertSame(MetaDeliveryStatus::InvalidConfiguration, $status);
         Http::assertNothingSent();
         $this->artisan('app:integrations:check')->assertFailed();
@@ -232,7 +236,7 @@ final class MetaCapiServiceTest extends TestCase
     {
         config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-test-token']);
         Http::fake(['graph.facebook.com/*' => Http::response(['events_received' => 0])]);
-        $this->assertSame(MetaDeliveryStatus::Rejected, app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact'));
+        $this->assertSame(MetaDeliveryStatus::Rejected, app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact', ['preferred_contact_language' => 'English']));
         Http::assertSentCount(1);
     }
 
@@ -240,7 +244,7 @@ final class MetaCapiServiceTest extends TestCase
     {
         config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-test-token']);
         Http::fake(['graph.facebook.com/*' => Http::response(['events_received' => 1])]);
-        app(MetaCapiService::class)->sendLead(Request::create('/contact?fbclid=SYNTHETIC_click-1', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true), '_fbp' => 'bad', '_fbc' => 'bad']), 'accepted-event', 'contact');
+        app(MetaCapiService::class)->sendLead(Request::create('/contact?fbclid=SYNTHETIC_click-1', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true), '_fbp' => 'bad', '_fbc' => 'bad']), 'accepted-event', 'contact', ['preferred_contact_language' => 'English']);
         Http::assertSent(fn ($request) => preg_match('/\Afb\.1\.[0-9]+\.SYNTHETIC_click-1\z/', $request['data'][0]['user_data']['fbc']) === 1
             && ! isset($request['data'][0]['user_data']['fbp']));
     }
@@ -250,8 +254,24 @@ final class MetaCapiServiceTest extends TestCase
         Log::spy();
         config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-private-token']);
         Http::fake(['graph.facebook.com/*' => Http::response(['error' => 'synthetic-private-token synthetic@example.test'], 401)]);
-        app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact', ['email' => 'synthetic@example.test']);
+        app(MetaCapiService::class)->sendLead(Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]), 'accepted-event', 'contact', ['email' => 'synthetic@example.test', 'preferred_contact_language' => 'English']);
         Log::shouldHaveReceived('warning')->once()->with('Meta CAPI request failed', ['status' => 401, 'form_type' => 'contact', 'event_id' => 'accepted-event']);
+    }
+
+    public function test_non_english_lead_is_excluded_before_delivery(): void
+    {
+        config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'synthetic-test-token']);
+        Http::fake();
+
+        $status = app(MetaCapiService::class)->sendLead(
+            Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $this->consent(true)]),
+            'accepted-event',
+            'contact',
+            ['preferred_contact_language' => 'Español'],
+        );
+
+        $this->assertSame(MetaDeliveryStatus::LanguageExcluded, $status);
+        Http::assertNothingSent();
     }
 
     private function consent(bool $marketing): string

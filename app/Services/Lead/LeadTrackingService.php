@@ -47,6 +47,7 @@ final readonly class LeadTrackingService
             ], static fn ($value) => $value !== null),
             'event_name' => 'Lead',
             'event_id' => $eventId,
+            'meta_language_eligible' => ($leadData['preferred_contact_language'] ?? null) === 'English',
             'marketing_consent_at_event' => PrivacyConsent::allowsMarketing($request),
             'form_type' => $formType,
             'lead_type' => $leadData['lead_type'] ?? ($formType === 'vehicle_inquiry' ? 'quote' : 'form'),

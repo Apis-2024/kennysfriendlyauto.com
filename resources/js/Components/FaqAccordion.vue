@@ -1,22 +1,14 @@
 <script setup>
 import { ref, useId } from 'vue';
-
-defineProps({
-    items: { type: Array, default: () => [] },
-});
-
-const openIndex = ref(0);
+defineProps({ items: { type: Array, default: () => [] } });
+const openIndex = ref(-1);
 const id = useId();
+const moveFocus = (event, index, count) => {
+    const target = event.key === 'Home' ? 0 : event.key === 'End' ? count - 1 : event.key === 'ArrowDown' ? (index + 1) % count : event.key === 'ArrowUp' ? (index + count - 1) % count : null;
+    if (target !== null) { event.preventDefault(); document.getElementById(`${id}-button-${target}`)?.focus(); }
+};
 </script>
 
 <template>
-    <div class="border-t border-border">
-        <article v-for="(item, index) in items" :key="item[0]" class="border-b border-border" :class="openIndex === index ? 'bg-white' : ''">
-            <button :id="`${id}-button-${index}`" type="button" class="flex min-h-18 w-full items-center justify-between gap-5 px-4 py-5 text-left font-semibold leading-6 transition-colors hover:text-brand sm:px-6" :aria-expanded="openIndex === index" :aria-controls="`${id}-panel-${index}`" @click="openIndex = openIndex === index ? -1 : index">
-                <span>{{ item[0] }}</span>
-                <span :class="['faq-icon text-brand', openIndex === index ? 'is-open' : '']" aria-hidden="true"></span>
-            </button>
-            <div :id="`${id}-panel-${index}`" class="faq-panel" :class="openIndex === index ? 'is-open' : ''" :inert="openIndex !== index" :aria-hidden="openIndex !== index" role="region" :aria-labelledby="`${id}-button-${index}`"><div><p class="max-w-2xl px-4 pb-6 leading-7 text-text-muted sm:px-6">{{ item[1] }}</p></div></div>
-        </article>
-    </div>
+    <div class="faq-accordion"><article v-for="(item, index) in items" :key="item[0]" class="faq-item" :class="{ 'is-open': openIndex === index }"><h3><button :id="`${id}-button-${index}`" type="button" :aria-expanded="openIndex === index" :aria-controls="`${id}-panel-${index}`" @click="openIndex = openIndex === index ? -1 : index" @keydown="moveFocus($event, index, items.length)"><span>{{ item[0] }}</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3><div :id="`${id}-panel-${index}`" class="faq-panel" :class="{ 'is-open': openIndex === index }" role="region" :aria-labelledby="`${id}-button-${index}`" :inert="openIndex !== index" :aria-hidden="openIndex !== index"><div><p>{{ item[1] }}</p></div></div></article></div>
 </template>

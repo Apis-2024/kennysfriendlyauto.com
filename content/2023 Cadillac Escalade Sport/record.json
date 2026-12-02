@@ -1,0 +1,942 @@
+{
+  "display_name": "2023 Cadillac Escalade Sport",
+  "stock_id": "7402a",
+  "vin": "1GYS4FKLXPR509777",
+  "source_url": "https://www.txtcharlie.com/vehicle-details/2023-cadillac-escalade-sport-7402a/",
+  "video_url": "https://www.youtube.com/watch?v=KJrzBpKWYE8",
+  "checked_at": "2026-11-29T04:37:11.700299+00:00",
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Car",
+    "name": "2023 Cadillac Escalade Sport 7402A",
+    "url": "https://www.txtcharlie.com/vehicle-details/2023-cadillac-escalade-sport-7402a/",
+    "vehicleIdentificationNumber": "1GYS4FKLXPR509777",
+    "sku": "1GYS4FKLXPR509777",
+    "description": "&nbsp; We now accept Crypto! Bitcoin, Solana, Etherum, XRP, DOGE, Shiba  This 2023 Cadillac Escalade Sport in Black Raven with Jet Black interior pairs Super Cruise hands-free driving technology with Night Vision, power retractable assist steps, and the Onyx and Touring packages to create a fully loaded flagship SUV ready for any road. Premium connectivity [&hellip;]",
+    "image": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-1-20260928183800.jpg",
+    "brand": {
+      "@type": "Brand",
+      "name": "Cadillac"
+    },
+    "model": "Escalade",
+    "vehicleModelDate": "2023",
+    "vehicleConfiguration": "Sport",
+    "color": "Black Raven",
+    "vehicleInteriorColor": "Leather",
+    "vehicleTransmission": "10-Speed Automatic",
+    "fuelType": "Gasoline",
+    "bodyType": "SUV",
+    "productID": "7402A",
+    "mileageFromOdometer": {
+      "@type": "QuantitativeValue",
+      "value": "43480",
+      "unitCode": "SMI"
+    },
+    "itemCondition": "https://schema.org/UsedCondition",
+    "offers": {
+      "@type": "Offer",
+      "price": "70099",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.txtcharlie.com/vehicle-details/2023-cadillac-escalade-sport-7402a/",
+      "seller": {
+        "@type": "AutoDealer",
+        "name": "TxTCharlie",
+        "url": "https://www.txtcharlie.com/"
+      }
+    }
+  },
+  "photos": [
+    {
+      "file": "001.jpg",
+      "source_index": 2,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-2-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "002.jpg",
+      "source_index": 4,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-4-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "003.jpg",
+      "source_index": 5,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-5-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "004.jpg",
+      "source_index": 6,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-6-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "005.jpg",
+      "source_index": 7,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-7-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "006.jpg",
+      "source_index": 8,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-8-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "007.jpg",
+      "source_index": 9,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-9-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "008.jpg",
+      "source_index": 10,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-10-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "009.jpg",
+      "source_index": 11,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-11-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "010.jpg",
+      "source_index": 12,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-12-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "011.jpg",
+      "source_index": 13,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-13-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "012.jpg",
+      "source_index": 14,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-14-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "013.jpg",
+      "source_index": 15,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-15-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "014.jpg",
+      "source_index": 16,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-16-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "015.jpg",
+      "source_index": 17,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-17-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "016.jpg",
+      "source_index": 18,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-18-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "017.jpg",
+      "source_index": 19,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-19-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "018.jpg",
+      "source_index": 20,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-20-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "019.jpg",
+      "source_index": 21,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-21-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "020.jpg",
+      "source_index": 22,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-22-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "021.jpg",
+      "source_index": 23,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-23-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "022.jpg",
+      "source_index": 24,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-24-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "023.jpg",
+      "source_index": 25,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-25-20260928183800.jpg",
+      "plate_blurred": true
+    },
+    {
+      "file": "024.jpg",
+      "source_index": 26,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-26-20260928183800.jpg",
+      "plate_blurred": true
+    },
+    {
+      "file": "025.jpg",
+      "source_index": 27,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-27-20260928183800.jpg",
+      "plate_blurred": true
+    },
+    {
+      "file": "026.jpg",
+      "source_index": 28,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-28-20260928183800.jpg",
+      "plate_blurred": true
+    },
+    {
+      "file": "027.jpg",
+      "source_index": 29,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-29-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "028.jpg",
+      "source_index": 30,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-30-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "029.jpg",
+      "source_index": 31,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-31-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "030.jpg",
+      "source_index": 32,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-32-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "031.jpg",
+      "source_index": 33,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-33-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "032.jpg",
+      "source_index": 34,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-34-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "033.jpg",
+      "source_index": 35,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-35-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "034.jpg",
+      "source_index": 36,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-36-20260928183800.jpg",
+      "plate_blurred": true
+    },
+    {
+      "file": "035.jpg",
+      "source_index": 37,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-37-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "036.jpg",
+      "source_index": 38,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-38-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "037.jpg",
+      "source_index": 39,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-39-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "038.jpg",
+      "source_index": 40,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-40-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "039.jpg",
+      "source_index": 41,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-41-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "040.jpg",
+      "source_index": 42,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-42-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "041.jpg",
+      "source_index": 43,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-43-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "042.jpg",
+      "source_index": 44,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-44-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "043.jpg",
+      "source_index": 45,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-45-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "044.jpg",
+      "source_index": 46,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-46-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "045.jpg",
+      "source_index": 47,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-47-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "046.jpg",
+      "source_index": 48,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-48-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "047.jpg",
+      "source_index": 49,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-49-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "048.jpg",
+      "source_index": 50,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-50-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "049.jpg",
+      "source_index": 51,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-51-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "050.jpg",
+      "source_index": 52,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-52-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "051.jpg",
+      "source_index": 53,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-53-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "052.jpg",
+      "source_index": 54,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-54-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "053.jpg",
+      "source_index": 55,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-55-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "054.jpg",
+      "source_index": 56,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-56-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "055.jpg",
+      "source_index": 57,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-57-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "056.jpg",
+      "source_index": 58,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-58-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "057.jpg",
+      "source_index": 59,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-59-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "058.jpg",
+      "source_index": 60,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-60-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "059.jpg",
+      "source_index": 61,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-61-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "060.jpg",
+      "source_index": 62,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-62-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "061.jpg",
+      "source_index": 63,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-63-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "062.jpg",
+      "source_index": 64,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-64-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "063.jpg",
+      "source_index": 65,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-65-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "064.jpg",
+      "source_index": 66,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-66-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "065.jpg",
+      "source_index": 67,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-67-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "066.jpg",
+      "source_index": 68,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-68-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "067.jpg",
+      "source_index": 69,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-69-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "068.jpg",
+      "source_index": 70,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-70-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "069.jpg",
+      "source_index": 71,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-71-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "070.jpg",
+      "source_index": 72,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-72-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "071.jpg",
+      "source_index": 73,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-73-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "072.jpg",
+      "source_index": 74,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-74-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "073.jpg",
+      "source_index": 75,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-75-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "074.jpg",
+      "source_index": 76,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-76-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "075.jpg",
+      "source_index": 77,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-77-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "076.jpg",
+      "source_index": 78,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-78-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "077.jpg",
+      "source_index": 79,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-79-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "078.jpg",
+      "source_index": 80,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-80-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "079.jpg",
+      "source_index": 81,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-81-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "080.jpg",
+      "source_index": 82,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-82-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "081.jpg",
+      "source_index": 83,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-83-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "082.jpg",
+      "source_index": 84,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-84-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "083.jpg",
+      "source_index": 85,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-85-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "084.jpg",
+      "source_index": 86,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-86-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "085.jpg",
+      "source_index": 87,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-87-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "086.jpg",
+      "source_index": 88,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-88-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "087.jpg",
+      "source_index": 89,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-89-20260928183800.jpg",
+      "plate_blurred": false
+    },
+    {
+      "file": "088.jpg",
+      "source_index": 90,
+      "source_url": "https://www.txtcharlie.com/wp-content/uploads/2026/09/cadillac-7402a-90-20260928183800.jpg",
+      "plate_blurred": false
+    }
+  ],
+  "videos": [
+    {
+      "file": "001.mp4",
+      "url": "https://www.youtube.com/watch?v=KJrzBpKWYE8"
+    }
+  ],
+  "removed_source_photos": [
+    1,
+    3
+  ],
+  "site_photos": [
+    {
+      "file": "001.jpg",
+      "source_photo": "001.jpg"
+    },
+    {
+      "file": "002.jpg",
+      "source_photo": "002.jpg"
+    },
+    {
+      "file": "003.jpg",
+      "source_photo": "003.jpg"
+    },
+    {
+      "file": "004.jpg",
+      "source_photo": "004.jpg"
+    },
+    {
+      "file": "005.jpg",
+      "source_photo": "005.jpg"
+    },
+    {
+      "file": "006.jpg",
+      "source_photo": "006.jpg"
+    },
+    {
+      "file": "007.jpg",
+      "source_photo": "007.jpg"
+    },
+    {
+      "file": "008.jpg",
+      "source_photo": "008.jpg"
+    },
+    {
+      "file": "009.jpg",
+      "source_photo": "009.jpg"
+    },
+    {
+      "file": "010.jpg",
+      "source_photo": "010.jpg"
+    },
+    {
+      "file": "011.jpg",
+      "source_photo": "011.jpg"
+    },
+    {
+      "file": "012.jpg",
+      "source_photo": "012.jpg"
+    },
+    {
+      "file": "013.jpg",
+      "source_photo": "013.jpg"
+    },
+    {
+      "file": "014.jpg",
+      "source_photo": "014.jpg"
+    },
+    {
+      "file": "015.jpg",
+      "source_photo": "015.jpg"
+    },
+    {
+      "file": "016.jpg",
+      "source_photo": "016.jpg"
+    },
+    {
+      "file": "017.jpg",
+      "source_photo": "017.jpg"
+    },
+    {
+      "file": "018.jpg",
+      "source_photo": "018.jpg"
+    },
+    {
+      "file": "019.jpg",
+      "source_photo": "019.jpg"
+    },
+    {
+      "file": "020.jpg",
+      "source_photo": "020.jpg"
+    },
+    {
+      "file": "021.jpg",
+      "source_photo": "021.jpg"
+    },
+    {
+      "file": "022.jpg",
+      "source_photo": "022.jpg"
+    },
+    {
+      "file": "023.jpg",
+      "source_photo": "023.jpg"
+    },
+    {
+      "file": "024.jpg",
+      "source_photo": "024.jpg"
+    },
+    {
+      "file": "025.jpg",
+      "source_photo": "025.jpg"
+    },
+    {
+      "file": "026.jpg",
+      "source_photo": "026.jpg"
+    },
+    {
+      "file": "027.jpg",
+      "source_photo": "027.jpg"
+    },
+    {
+      "file": "028.jpg",
+      "source_photo": "028.jpg"
+    },
+    {
+      "file": "029.jpg",
+      "source_photo": "029.jpg"
+    },
+    {
+      "file": "030.jpg",
+      "source_photo": "030.jpg"
+    },
+    {
+      "file": "031.jpg",
+      "source_photo": "031.jpg"
+    },
+    {
+      "file": "032.jpg",
+      "source_photo": "032.jpg"
+    },
+    {
+      "file": "033.jpg",
+      "source_photo": "033.jpg"
+    },
+    {
+      "file": "034.jpg",
+      "source_photo": "034.jpg"
+    },
+    {
+      "file": "035.jpg",
+      "source_photo": "035.jpg"
+    },
+    {
+      "file": "036.jpg",
+      "source_photo": "036.jpg"
+    },
+    {
+      "file": "037.jpg",
+      "source_photo": "037.jpg"
+    },
+    {
+      "file": "038.jpg",
+      "source_photo": "038.jpg"
+    },
+    {
+      "file": "039.jpg",
+      "source_photo": "039.jpg"
+    },
+    {
+      "file": "040.jpg",
+      "source_photo": "040.jpg"
+    },
+    {
+      "file": "041.jpg",
+      "source_photo": "041.jpg"
+    },
+    {
+      "file": "042.jpg",
+      "source_photo": "042.jpg"
+    },
+    {
+      "file": "043.jpg",
+      "source_photo": "043.jpg"
+    },
+    {
+      "file": "044.jpg",
+      "source_photo": "044.jpg"
+    },
+    {
+      "file": "045.jpg",
+      "source_photo": "045.jpg"
+    },
+    {
+      "file": "046.jpg",
+      "source_photo": "047.jpg"
+    },
+    {
+      "file": "047.jpg",
+      "source_photo": "048.jpg"
+    },
+    {
+      "file": "048.jpg",
+      "source_photo": "049.jpg"
+    },
+    {
+      "file": "049.jpg",
+      "source_photo": "050.jpg"
+    },
+    {
+      "file": "050.jpg",
+      "source_photo": "051.jpg"
+    },
+    {
+      "file": "051.jpg",
+      "source_photo": "052.jpg"
+    },
+    {
+      "file": "052.jpg",
+      "source_photo": "053.jpg"
+    },
+    {
+      "file": "053.jpg",
+      "source_photo": "054.jpg"
+    },
+    {
+      "file": "054.jpg",
+      "source_photo": "055.jpg"
+    },
+    {
+      "file": "055.jpg",
+      "source_photo": "056.jpg"
+    },
+    {
+      "file": "056.jpg",
+      "source_photo": "058.jpg"
+    },
+    {
+      "file": "057.jpg",
+      "source_photo": "059.jpg"
+    },
+    {
+      "file": "058.jpg",
+      "source_photo": "060.jpg"
+    },
+    {
+      "file": "059.jpg",
+      "source_photo": "061.jpg"
+    },
+    {
+      "file": "060.jpg",
+      "source_photo": "062.jpg"
+    },
+    {
+      "file": "061.jpg",
+      "source_photo": "063.jpg"
+    },
+    {
+      "file": "062.jpg",
+      "source_photo": "064.jpg"
+    },
+    {
+      "file": "063.jpg",
+      "source_photo": "065.jpg"
+    },
+    {
+      "file": "064.jpg",
+      "source_photo": "066.jpg"
+    },
+    {
+      "file": "065.jpg",
+      "source_photo": "067.jpg"
+    },
+    {
+      "file": "066.jpg",
+      "source_photo": "068.jpg"
+    },
+    {
+      "file": "067.jpg",
+      "source_photo": "069.jpg"
+    },
+    {
+      "file": "068.jpg",
+      "source_photo": "070.jpg"
+    },
+    {
+      "file": "069.jpg",
+      "source_photo": "071.jpg"
+    },
+    {
+      "file": "070.jpg",
+      "source_photo": "072.jpg"
+    },
+    {
+      "file": "071.jpg",
+      "source_photo": "073.jpg"
+    },
+    {
+      "file": "072.jpg",
+      "source_photo": "074.jpg"
+    },
+    {
+      "file": "073.jpg",
+      "source_photo": "075.jpg"
+    },
+    {
+      "file": "074.jpg",
+      "source_photo": "076.jpg"
+    },
+    {
+      "file": "075.jpg",
+      "source_photo": "077.jpg"
+    },
+    {
+      "file": "076.jpg",
+      "source_photo": "078.jpg"
+    },
+    {
+      "file": "077.jpg",
+      "source_photo": "079.jpg"
+    },
+    {
+      "file": "078.jpg",
+      "source_photo": "080.jpg"
+    },
+    {
+      "file": "079.jpg",
+      "source_photo": "082.jpg"
+    },
+    {
+      "file": "080.jpg",
+      "source_photo": "083.jpg"
+    },
+    {
+      "file": "081.jpg",
+      "source_photo": "084.jpg"
+    },
+    {
+      "file": "082.jpg",
+      "source_photo": "085.jpg"
+    },
+    {
+      "file": "083.jpg",
+      "source_photo": "086.jpg"
+    },
+    {
+      "file": "084.jpg",
+      "source_photo": "087.jpg"
+    },
+    {
+      "file": "085.jpg",
+      "source_photo": "088.jpg"
+    }
+  ],
+  "site_exclusions": {
+    "mileage": [
+      "046.jpg"
+    ],
+    "vin": [
+      "057.jpg"
+    ],
+    "documents": [
+      "081.jpg"
+    ]
+  }
+}

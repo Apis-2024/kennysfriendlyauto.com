@@ -12,7 +12,7 @@ export default defineConfig({
             ],
             refresh: true,
         }),
-        vue({ template: { transformAssetUrls: { base: null, includeAbsolute: false } } }),
+        vue({ template: { transformAssetUrls: false } }),
         tailwindcss(),
     ],
     resolve: {

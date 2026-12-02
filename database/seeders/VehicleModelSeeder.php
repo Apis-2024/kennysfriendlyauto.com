@@ -28,7 +28,7 @@ final class VehicleModelSeeder extends Seeder
 
         foreach ($modelsByMake as $makeName => $modelNames) {
             $make = VehicleMake::query()
-                ->where('slug', Str::slug($makeName))
+                ->where('name', $makeName)
                 ->first();
 
             if ($make === null) {
@@ -36,7 +36,7 @@ final class VehicleModelSeeder extends Seeder
             }
 
             foreach ($modelNames as $index => $modelName) {
-                VehicleModel::query()->firstOrCreate(
+                VehicleModel::query()->updateOrCreate(
                     [
                         'vehicle_make_id' => $make->id,
                         'slug' => Str::slug($modelName),

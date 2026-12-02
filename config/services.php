@@ -32,9 +32,10 @@ return [
     ],
 
     'google_places' => [
+        'enabled' => (bool) env('GOOGLE_REVIEWS_ENABLED', false),
         'api_key' => env('GOOGLE_PLACES_API_KEY'),
-        'place_id' => env('GOOGLE_PLACES_PLACE_ID'),
-        'min_review_rating' => (int) env('GOOGLE_REVIEWS_MIN_RATING', 4),
+        'place_id' => env('GOOGLE_PLACES_PLACE_ID', env('GOOGLE_PLACE_ID')),
+        'min_review_rating' => (int) env('GOOGLE_REVIEWS_MIN_RATING', 1),
     ],
 
     'resend' => [
@@ -42,7 +43,7 @@ return [
     ],
 
     'usebasin' => [
-        'endpoint' => env('USEBASIN_FORM_ENDPOINT'),
+        'endpoint' => env('USEBASIN_FORM_ENDPOINT', env('USEBASIN_ENDPOINT')),
     ],
 
     'meta' => [

@@ -1,0 +1,119 @@
+INVENTORY FEED VALIDATION
+
+Vehicle directories: 18
+Excel rows: 18
+Matched: 18
+Prepared: 16
+Skipped: 2
+Eligible source photos: 1022
+Processed photos: 1022
+Created WebP files: 0
+Reused WebP files: 3066
+Source image bytes: 443713318
+Output image bytes: 140417468
+Errors: 3
+Warnings: 100
+
+WARNING excel_our_vin_differs [2021 Lexus GX 460]: Excel Our VIN JTJAM7BX4M5294651 differs from ORIG VIN JTJAM7BX4M5294181; ORIG VIN was retained.
+WARNING price_difference [2021 Lexus GX 460]: Excel price $30,999.00 differs from record.json source price $41,398.00.
+WARNING info_price_difference [2021 Lexus GX 460]: Excel price $30,999.00 differs from info.txt source price $41,398.00.
+WARNING mileage_difference [2021 Lexus GX 460]: Excel mileage 60,733 differs from record.json mileage 62,158.
+WARNING info_mileage_difference [2021 Lexus GX 460]: Excel mileage 60,733 differs from info.txt mileage 62,158.
+WARNING missing_photo [2021 Lexus GX 460]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2021 Lexus GX 460/photos site/043.jpg
+WARNING truncated_description [2021 Lexus GX 460]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2021 Tesla Model S Plaid]: Excel Our VIN 5YJSA1E62MF450894 differs from ORIG VIN 5YJSA1E62MF439958; ORIG VIN was retained.
+WARNING info_price_difference [2021 Tesla Model S Plaid]: Excel price $32,499.00 differs from info.txt source price $42,990.00.
+WARNING info_mileage_difference [2021 Tesla Model S Plaid]: Excel mileage 78,021 differs from info.txt mileage 121,524.
+WARNING excel_our_vin_differs [2022 Chevrolet Corvette Stingray]: Excel Our VIN 1G1YC3D4XN5110064 differs from ORIG VIN 1G1YB3D43N5119515; ORIG VIN was retained.
+WARNING price_difference [2022 Chevrolet Corvette Stingray]: Excel price $44,999.00 differs from record.json source price $66,399.00.
+WARNING info_price_difference [2022 Chevrolet Corvette Stingray]: Excel price $44,999.00 differs from info.txt source price $66,399.00.
+WARNING mileage_difference [2022 Chevrolet Corvette Stingray]: Excel mileage 30,568 differs from record.json mileage 30,567.
+WARNING info_mileage_difference [2022 Chevrolet Corvette Stingray]: Excel mileage 30,568 differs from info.txt mileage 30,567.
+WARNING missing_photo [2022 Chevrolet Corvette Stingray]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2022 Chevrolet Corvette Stingray/photos site/045.jpg
+WARNING truncated_description [2022 Chevrolet Corvette Stingray]: Source description appears truncated; a neutral description was generated from verified facts.
+ERROR source_unavailable [2022 Tesla Model X Plaid [T337611]]: Source explicitly marks the vehicle unavailable; it will not be published.
+ERROR invalid_price [2022 Tesla Model X Plaid [T337611]]: Excel row 23 has no unambiguous positive Our Price.
+WARNING excel_our_vin_differs [2022 Tesla Model X Plaid [T337611]]: Excel Our VIN 7SAXCBE6XNF354649 differs from ORIG VIN 7SAXCBE6XNF337611; ORIG VIN was retained.
+WARNING excel_our_vin_differs [2022 Tesla Model Y Long Range]: Excel Our VIN 7SAYGDEE4NF459120 differs from ORIG VIN 7SAYGDEE4NF312957; ORIG VIN was retained.
+WARNING info_price_difference [2022 Tesla Model Y Long Range]: Excel price $18,249.00 differs from info.txt source price $25,990.00.
+WARNING info_mileage_difference [2022 Tesla Model Y Long Range]: Excel mileage 75,262 differs from info.txt mileage 97,443.
+WARNING excel_our_vin_differs [2023 BMW X6 xDrive40i]: Excel Our VIN 5UXCY6C07P9R85020 differs from ORIG VIN 5UXCY6C07P9R78956; ORIG VIN was retained.
+WARNING price_difference [2023 BMW X6 xDrive40i]: Excel price $34,999.00 differs from record.json source price $49,899.00.
+WARNING info_price_difference [2023 BMW X6 xDrive40i]: Excel price $34,999.00 differs from info.txt source price $49,899.00.
+WARNING mileage_difference [2023 BMW X6 xDrive40i]: Excel mileage 38,751 differs from record.json mileage 32,963.
+WARNING info_mileage_difference [2023 BMW X6 xDrive40i]: Excel mileage 38,751 differs from info.txt mileage 32,963.
+WARNING missing_photo [2023 BMW X6 xDrive40i]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 BMW X6 xDrive40i/photos site/045.jpg
+WARNING truncated_description [2023 BMW X6 xDrive40i]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2023 Cadillac Escalade Sport]: Excel Our VIN 1GYS4FKLXPR498733 differs from ORIG VIN 1GYS4FKLXPR509777; ORIG VIN was retained.
+WARNING price_difference [2023 Cadillac Escalade Sport]: Excel price $49,999.00 differs from record.json source price $70,099.00.
+WARNING info_price_difference [2023 Cadillac Escalade Sport]: Excel price $49,999.00 differs from info.txt source price $70,099.00.
+WARNING mileage_difference [2023 Cadillac Escalade Sport]: Excel mileage 50,172 differs from record.json mileage 43,480.
+WARNING info_mileage_difference [2023 Cadillac Escalade Sport]: Excel mileage 50,172 differs from info.txt mileage 43,480.
+WARNING missing_photo [2023 Cadillac Escalade Sport]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Cadillac Escalade Sport/photos site/045.jpg
+WARNING truncated_description [2023 Cadillac Escalade Sport]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2023 Mercedes-Benz E-Class E 350]: Excel Our VIN W1KZF8DB5PB146530 differs from ORIG VIN W1KZF8DB5PB100180; ORIG VIN was retained.
+WARNING price_difference [2023 Mercedes-Benz E-Class E 350]: Excel price $30,499.00 differs from record.json source price $42,399.00.
+WARNING info_price_difference [2023 Mercedes-Benz E-Class E 350]: Excel price $30,499.00 differs from info.txt source price $42,399.00.
+WARNING mileage_difference [2023 Mercedes-Benz E-Class E 350]: Excel mileage 17,126 differs from record.json mileage 6,469.
+WARNING info_mileage_difference [2023 Mercedes-Benz E-Class E 350]: Excel mileage 17,126 differs from info.txt mileage 6,469.
+WARNING missing_photo [2023 Mercedes-Benz E-Class E 350]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz E-Class E 350/photos site/042.jpg
+WARNING missing_photo [2023 Mercedes-Benz E-Class E 350]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz E-Class E 350/photos site/045.jpg
+WARNING truncated_description [2023 Mercedes-Benz E-Class E 350]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2023 Mercedes-Benz EQS 580]: Excel Our VIN W1KCG4EB3PA032039 differs from ORIG VIN W1KCG4EB3PA032154; ORIG VIN was retained.
+WARNING price_difference [2023 Mercedes-Benz EQS 580]: Excel price $32,499.00 differs from record.json source price $44,398.00.
+WARNING info_price_difference [2023 Mercedes-Benz EQS 580]: Excel price $32,499.00 differs from info.txt source price $44,398.00.
+WARNING mileage_difference [2023 Mercedes-Benz EQS 580]: Excel mileage 22,438 differs from record.json mileage 48,873.
+WARNING info_mileage_difference [2023 Mercedes-Benz EQS 580]: Excel mileage 22,438 differs from info.txt mileage 48,873.
+WARNING missing_photo [2023 Mercedes-Benz EQS 580]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz EQS 580/photos site/045.jpg
+WARNING truncated_description [2023 Mercedes-Benz EQS 580]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2023 Ram 1500 TRX]: Excel Our VIN 1C6SRFU92PN500479 differs from ORIG VIN 1C6SRFU92PN579894; ORIG VIN was retained.
+WARNING price_difference [2023 Ram 1500 TRX]: Excel price $62,499.00 differs from record.json source price $89,199.00.
+WARNING info_price_difference [2023 Ram 1500 TRX]: Excel price $62,499.00 differs from info.txt source price $89,199.00.
+WARNING mileage_difference [2023 Ram 1500 TRX]: Excel mileage 12,430 differs from record.json mileage 14,444.
+WARNING info_mileage_difference [2023 Ram 1500 TRX]: Excel mileage 12,430 differs from info.txt mileage 14,444.
+WARNING missing_photo [2023 Ram 1500 TRX]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Ram 1500 TRX/photos site/049.jpg
+WARNING truncated_description [2023 Ram 1500 TRX]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2023 Tesla Model 3 Base]: Excel Our VIN 5YJ3E1EA4PF409748 differs from ORIG VIN 5YJ3E1EA4PF490895; ORIG VIN was retained.
+WARNING info_price_difference [2023 Tesla Model 3 Base]: Excel price $20,499.00 differs from info.txt source price $27,490.00.
+WARNING info_mileage_difference [2023 Tesla Model 3 Base]: Excel mileage 44,068 differs from info.txt mileage 37,410.
+ERROR excel_name_conflict [2023 Tesla Model 3 Performance]: Excel row 24 name '2022 Tesla Model X' conflicts with year 2023, model Model 3.
+WARNING excel_our_vin_differs [2023 Tesla Model 3 Performance]: Excel Our VIN 5YJ3E1EC0PF635075 differs from ORIG VIN 5YJ3E1EC0PF619801; ORIG VIN was retained.
+WARNING excel_our_vin_differs [2024 Mercedes-Benz C-Class C 300]: Excel Our VIN W1KAF4HB5RR228641 differs from ORIG VIN W1KAF4HB5RR198332; ORIG VIN was retained.
+WARNING price_difference [2024 Mercedes-Benz C-Class C 300]: Excel price $26,499.00 differs from record.json source price $36,699.00.
+WARNING info_price_difference [2024 Mercedes-Benz C-Class C 300]: Excel price $26,499.00 differs from info.txt source price $36,699.00.
+WARNING mileage_difference [2024 Mercedes-Benz C-Class C 300]: Excel mileage 21,564 differs from record.json mileage 20,280.
+WARNING info_mileage_difference [2024 Mercedes-Benz C-Class C 300]: Excel mileage 21,564 differs from info.txt mileage 20,280.
+WARNING truncated_description [2024 Mercedes-Benz C-Class C 300]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2024 Mercedes-Benz GLS GLS 450]: Excel Our VIN 4JGFF5KE2RB203774 differs from ORIG VIN 4JGFF5KE2RB054167; ORIG VIN was retained.
+WARNING price_difference [2024 Mercedes-Benz GLS GLS 450]: Excel price $43,999.00 differs from record.json source price $61,398.00.
+WARNING info_price_difference [2024 Mercedes-Benz GLS GLS 450]: Excel price $43,999.00 differs from info.txt source price $61,398.00.
+WARNING mileage_difference [2024 Mercedes-Benz GLS GLS 450]: Excel mileage 39,321 differs from record.json mileage 36,163.
+WARNING info_mileage_difference [2024 Mercedes-Benz GLS GLS 450]: Excel mileage 39,321 differs from info.txt mileage 36,163.
+WARNING missing_photo [2024 Mercedes-Benz GLS GLS 450]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Mercedes-Benz GLS GLS 450/photos site/044.jpg
+WARNING truncated_description [2024 Mercedes-Benz GLS GLS 450]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2024 Volkswagen Atlas 2.0T SE w Technology]: Excel Our VIN 1V2JR2CA9RC527295 differs from ORIG VIN 1V2JR2CA9RC576237; ORIG VIN was retained.
+WARNING price_difference [2024 Volkswagen Atlas 2.0T SE w Technology]: Excel price $18,999.00 differs from record.json source price $25,899.00.
+WARNING info_price_difference [2024 Volkswagen Atlas 2.0T SE w Technology]: Excel price $18,999.00 differs from info.txt source price $25,899.00.
+WARNING mileage_difference [2024 Volkswagen Atlas 2.0T SE w Technology]: Excel mileage 40,065 differs from record.json mileage 39,805.
+WARNING info_mileage_difference [2024 Volkswagen Atlas 2.0T SE w Technology]: Excel mileage 40,065 differs from info.txt mileage 39,805.
+WARNING missing_photo [2024 Volkswagen Atlas 2.0T SE w Technology]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Atlas 2.0T SE w Technology/photos site/042.jpg
+WARNING truncated_description [2024 Volkswagen Atlas 2.0T SE w Technology]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Excel Our VIN 3VW2T7BU0RM072462 differs from ORIG VIN 3VW2T7BU0RM030938; ORIG VIN was retained.
+WARNING price_difference [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Excel price $18,999.00 differs from record.json source price $26,899.00.
+WARNING info_price_difference [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Excel price $18,999.00 differs from info.txt source price $26,899.00.
+WARNING mileage_difference [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Excel mileage 13,558 differs from record.json mileage 13,031.
+WARNING info_mileage_difference [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Excel mileage 13,558 differs from info.txt mileage 13,031.
+WARNING missing_photo [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Jetta GLI 2.0T Autobahn/photos site/043.jpg
+WARNING missing_photo [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Jetta GLI 2.0T Autobahn/photos site/046.jpg
+WARNING truncated_description [2024 Volkswagen Jetta GLI 2.0T Autobahn]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2026 BMW X5 xDrive40i]: Excel Our VIN 5UX23EU05T9380829 differs from ORIG VIN 5UX23EU05T9158310; ORIG VIN was retained.
+WARNING mileage_difference [2026 BMW X5 xDrive40i]: Excel mileage 17,265 differs from record.json mileage 19,340.
+WARNING info_mileage_difference [2026 BMW X5 xDrive40i]: Excel mileage 17,265 differs from info.txt mileage 19,340.
+WARNING truncated_description [2026 BMW X5 xDrive40i]: Source description appears truncated; a neutral description was generated from verified facts.
+WARNING excel_our_vin_differs [2026 Rivian R1S Tri Motor Max Pack]: Excel Our VIN 7PDSGBBP0TN093709 differs from ORIG VIN 7PDSGBBP0TN086064; ORIG VIN was retained.
+WARNING price_difference [2026 Rivian R1S Tri Motor Max Pack]: Excel price $64,999.00 differs from record.json source price $96,099.00.
+WARNING info_price_difference [2026 Rivian R1S Tri Motor Max Pack]: Excel price $64,999.00 differs from info.txt source price $96,099.00.
+WARNING mileage_difference [2026 Rivian R1S Tri Motor Max Pack]: Excel mileage 3,121 differs from record.json mileage 10,558.
+WARNING info_mileage_difference [2026 Rivian R1S Tri Motor Max Pack]: Excel mileage 3,121 differs from info.txt mileage 10,558.
+WARNING missing_photo [2026 Rivian R1S Tri Motor Max Pack]: Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2026 Rivian R1S Tri Motor Max Pack/photos site/047.jpg
+WARNING truncated_description [2026 Rivian R1S Tri Motor Max Pack]: Source description appears truncated; a neutral description was generated from verified facts.

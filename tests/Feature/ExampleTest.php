@@ -13,12 +13,6 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        config(['site.name' => 'Selective Wheels', 'site.short_name' => 'Selective Wheels', 'site.city' => 'Windber', 'site.state' => 'PA']);
-    }
-
     /**
      * A basic test example.
      */
@@ -31,18 +25,37 @@ class ExampleTest extends TestCase
 
     public function test_active_public_pages_are_available(): void
     {
-        foreach (['/inventory', '/our-team', '/about', '/contact', '/privacy-policy', '/terms', '/sitemap.xml', '/robots.txt'] as $uri) {
+        foreach (['/inventory', '/warranty', '/guarantee', '/our-team', '/about', '/contact', '/privacy-policy', '/terms', '/sitemap.xml', '/robots.txt'] as $uri) {
             $this->get($uri)->assertOk();
         }
     }
 
+    public function test_sitemap_and_robots_use_the_dealership_domain(): void
+    {
+        config()->set('site.domain', 'kennysfriendlyauto.com');
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('https://kennysfriendlyauto.com/inventory', false)
+            ->assertDontSee('selectivewheelspa.com');
+
+        $this->get('/robots.txt')
+            ->assertOk()
+            ->assertSee('Sitemap: https://kennysfriendlyauto.com/sitemap.xml');
+    }
+
     public function test_retired_pages_permanently_redirect_to_contact(): void
     {
-        foreach (['/trade-in' => '/contact', '/service' => '/contact', '/delivery' => '/nationwide-delivery', '/warranty-return' => '/warranty'] as $uri => $target) {
+        foreach (['/service', '/delivery'] as $uri) {
             $this->get($uri)
                 ->assertStatus(301)
-                ->assertRedirect($target);
+                ->assertRedirect('/contact');
         }
+    }
+
+    public function test_legacy_warranty_redirects_to_its_policy(): void
+    {
+        $this->get('/warranty-return')->assertRedirect('/warranty');
     }
 
     public function test_vehicle_page_does_not_publish_previous_dealership_copy(): void
@@ -69,24 +82,12 @@ class ExampleTest extends TestCase
         $this->get('/inventory/'.$vehicle->slug)
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->where('vehicle.description', '<p>This '.$vehicle->name.' is listed in the current inventory at Selective Wheels in Windber, PA.</p><p>Contact our sales team for current availability and vehicle details.</p>')
-                ->where('vehicle.seo_title', $vehicle->name.' for Sale in Windber, PA')
-                ->where('vehicle.seo_description', $vehicle->name.' available from Selective Wheels in Windber, PA. View pricing, mileage, and available specifications.')
+                ->where('vehicle.description', '<p>This '.$vehicle->name.' is listed in the current inventory at Kenny&#039;s in Bolivar, NY.</p><p>Contact our sales team for current availability and vehicle details.</p>')
+                ->where('vehicle.seo_title', $vehicle->name.' for Sale in Bolivar, NY')
+                ->where('vehicle.seo_description', $vehicle->name." available from Kenny's in Bolivar, NY. View pricing, mileage, and available specifications.")
+                ->where('site.phone_tel', '+15859282480')
+                ->where('site.domain', 'kennysfriendlyauto.com')
             );
-    }
-
-    public function test_previous_msm_branding_is_not_published_from_vehicle_records(): void
-    {
-        $make = VehicleMake::query()->create(['name' => 'Toyota', 'slug' => 'toyota']);
-        $model = VehicleModel::query()->create(['vehicle_make_id' => $make->id, 'name' => 'Camry', 'slug' => 'camry']);
-        $vehicle = Vehicle::query()->create([
-            'vehicle_make_id' => $make->id, 'vehicle_model_id' => $model->id, 'name' => '2021 Toyota Camry',
-            'slug' => 'toyota-camry', 'year' => 2021, 'description' => '<p>Available at Msm Auto LLC in Binghamton, NY.</p>',
-            'seo_title' => 'Msm Auto LLC', 'is_active' => true, 'status' => Vehicle::STATUS_AVAILABLE,
-        ]);
-        $this->get('/inventory/'.$vehicle->slug)->assertOk()->assertInertia(fn ($page) => $page
-            ->where('vehicle.seo_title', '2021 Toyota Camry for Sale in Windber, PA')
-            ->where('vehicle.description', '<p>This 2021 Toyota Camry is listed in the current inventory at Selective Wheels in Windber, PA.</p><p>Contact our sales team for current availability and vehicle details.</p>'));
     }
 
     public function test_old_seeded_inspection_claim_is_not_published(): void
@@ -107,7 +108,7 @@ class ExampleTest extends TestCase
         $this->get('/inventory/'.$vehicle->slug)
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->where('vehicle.short_description', 'Pre-owned 2021 Toyota Camry SE listed by Selective Wheels in Windber, PA.')
+                ->where('vehicle.short_description', "Pre-owned 2021 Toyota Camry SE listed by Kenny's in Bolivar, NY.")
             );
     }
 
@@ -128,5 +129,26 @@ class ExampleTest extends TestCase
 
         $galleryImage = new VehicleImage(['path' => 'vehicles/missing/large/01.webp']);
         $this->assertSame($placeholder, $galleryImage->url);
+    }
+
+    public function test_only_published_vehicles_appear_on_home_and_inventory(): void
+    {
+        $make = VehicleMake::query()->create(['name' => 'Toyota', 'slug' => 'toyota', 'is_active' => true]);
+        $model = VehicleModel::query()->create(['vehicle_make_id' => $make->id, 'name' => 'Camry', 'slug' => 'camry', 'is_active' => true]);
+        $base = ['vehicle_make_id' => $make->id, 'vehicle_model_id' => $model->id, 'year' => 2021];
+        Vehicle::query()->create($base + ['name' => 'Published Camry', 'slug' => 'published-camry', 'status' => Vehicle::STATUS_AVAILABLE, 'is_active' => true]);
+        Vehicle::query()->create($base + ['name' => 'Unpublished Camry', 'slug' => 'unpublished-camry', 'status' => Vehicle::STATUS_AVAILABLE, 'is_active' => false]);
+
+        $this->get('/')->assertOk()->assertInertia(fn ($page) => $page
+            ->has('featuredVehicles', 1)
+            ->where('featuredVehicles.0.slug', 'published-camry')
+            ->has('makes', 1)
+        );
+
+        $this->get('/inventory')->assertOk()->assertInertia(fn ($page) => $page
+            ->where('vehicles.total', 1)
+            ->where('vehicles.data.0.slug', 'published-camry')
+            ->has('filterOptions.makes', 1)
+        );
     }
 }

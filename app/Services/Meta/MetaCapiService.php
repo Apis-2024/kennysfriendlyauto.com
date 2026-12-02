@@ -20,6 +20,7 @@ final class MetaCapiService
     {
         return $this->lastResponse;
     }
+
     public function sendLead(
         Request $request,
         string $eventId,
@@ -31,6 +32,12 @@ final class MetaCapiService
             Log::info('Meta CAPI skipped: marketing consent was not granted.');
 
             return MetaDeliveryStatus::ConsentRequired;
+        }
+
+        if (($leadData['preferred_contact_language'] ?? null) !== 'English') {
+            Log::info('Meta CAPI skipped: preferred contact language is not English.');
+
+            return MetaDeliveryStatus::LanguageExcluded;
         }
 
         return $this->deliver($this->leadPayload($request, $eventId, $formType, $leadData));

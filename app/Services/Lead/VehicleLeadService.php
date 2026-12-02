@@ -38,12 +38,7 @@ final readonly class VehicleLeadService
                 'preferred_contact_language' => $data['preferred_contact_language'],
                 'vehicle_name' => $vehicle->name,
                 'vehicle_slug' => $vehicle->slug,
-                'vehicle_url' => url('/inventory/'.$vehicle->slug),
-                'vehicle_year' => $vehicle->year,
-                'vehicle_make' => $vehicle->make?->name,
-                'vehicle_model' => $vehicle->vehicleModel?->name,
-                'stock_number' => $vehicle->public_stock_number,
-                'vin' => $vehicle->vin,
+                'stock_number' => $vehicle->stock_number,
             ],
         ]);
 

@@ -17,7 +17,7 @@ const props = defineProps({
     },
     image: {
         type: String,
-        default: '/images/brand/kennys-og.png',
+        default: '/images/kennys/open-road-1600.webp',
     },
     type: {
         type: String,
@@ -27,13 +27,17 @@ const props = defineProps({
         type: [Object, Array],
         default: null,
     },
+    robots: {
+        type: String,
+        default: 'index,follow',
+    },
 });
 
 const page = usePage();
 
 const site = computed(() => page.props.site || {})
 
-const siteName = computed(() => site.value.name || "Kenny's Friendly Services");
+const siteName = computed(() => site.value.name || '');
 
 const fullTitle = computed(() => {
     return props.title === siteName.value ? siteName.value : `${props.title} | ${siteName.value}`;
@@ -62,7 +66,7 @@ const canonicalUrl = computed(() => {
 });
 
 const absoluteImage = computed(() => {
-    if (!props.image || typeof window === 'undefined') {
+    if (!props.image) {
         return '';
     }
 
@@ -84,29 +88,30 @@ const jsonLd = computed(() => {
 
 <template>
     <Head :title="fullTitle">
+        <meta head-key="robots" name="robots" :content="robots">
         <meta
             v-if="description"
-            name="description"
+            head-key="description" name="description"
             :content="description"
         >
 
         <link
             v-if="canonicalUrl"
-            rel="canonical"
+            head-key="canonical" rel="canonical"
             :href="canonicalUrl"
         >
 
-        <meta property="og:title" :content="fullTitle">
-        <meta v-if="description" property="og:description" :content="description">
-        <meta property="og:type" :content="type">
-        <meta v-if="canonicalUrl" property="og:url" :content="canonicalUrl">
-        <meta property="og:site_name" :content="siteName">
-        <meta v-if="absoluteImage" property="og:image" :content="absoluteImage">
+        <meta head-key="og:title" property="og:title" :content="fullTitle">
+        <meta v-if="description" head-key="og:description" property="og:description" :content="description">
+        <meta head-key="og:type" property="og:type" :content="type">
+        <meta v-if="canonicalUrl" head-key="og:url" property="og:url" :content="canonicalUrl">
+        <meta head-key="og:site_name" property="og:site_name" :content="siteName">
+        <meta v-if="absoluteImage" head-key="og:image" property="og:image" :content="absoluteImage">
 
-        <meta name="twitter:card" :content="absoluteImage ? 'summary_large_image' : 'summary'">
-        <meta name="twitter:title" :content="fullTitle">
-        <meta v-if="description" name="twitter:description" :content="description">
-        <meta v-if="absoluteImage" name="twitter:image" :content="absoluteImage">
+        <meta head-key="twitter:card" name="twitter:card" :content="absoluteImage ? 'summary_large_image' : 'summary'">
+        <meta head-key="twitter:title" name="twitter:title" :content="fullTitle">
+        <meta v-if="description" head-key="twitter:description" name="twitter:description" :content="description">
+        <meta v-if="absoluteImage" head-key="twitter:image" name="twitter:image" :content="absoluteImage">
 
         <component
             :is="'script'"

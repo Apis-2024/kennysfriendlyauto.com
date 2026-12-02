@@ -6,32 +6,52 @@ namespace App\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rules\Password;
 
 final class CreateAdminUserCommand extends Command
 {
-    protected $signature = 'app:create-admin-user';
+    protected $signature = 'app:create-admin-user
+        {--name= : Admin user name}
+        {--email= : Admin user email}
+        {--password= : Admin user password}';
 
-    protected $description = 'Interactively create a new admin user for the Filament panel.';
+    protected $description = 'Create or update an admin user for the Filament panel.';
 
     public function handle(): int
     {
-        if (! $this->input->isInteractive()) {
-            $this->error('Admin creation requires an interactive terminal.');
+        $name = $this->option('name') ?: $this->ask('Name', 'Admin');
+        $email = $this->option('email') ?: $this->ask('Email', 'admin@example.com');
+        $password = $this->option('password') ?: $this->secret('Password');
+
+        if (!is_string($name) || trim($name) === '') {
+            $this->error('Name is required.');
 
             return self::FAILURE;
         }
 
-        $name = trim((string) $this->ask('Name'));
-        $email = mb_strtolower(trim((string) $this->ask('Email')));
+        if (!is_string($email) || trim($email) === '') {
+            $this->error('Email is required.');
+
+            return self::FAILURE;
+        }
+
+        if (!is_string($password) || trim($password) === '') {
+            $this->error('Password is required.');
+
+            return self::FAILURE;
+        }
+
         $validator = Validator::make(
-            ['name' => $name, 'email' => $email],
+            [
+                'name' => $name,
+                'email' => $email,
+                'password' => $password,
+            ],
             [
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'email', 'max:255'],
+                'password' => ['required', 'string', 'min:8'],
             ],
         );
 
@@ -43,44 +63,21 @@ final class CreateAdminUserCommand extends Command
             return self::FAILURE;
         }
 
-        try {
-            if (User::query()->whereRaw('LOWER(email) = ?', [$email])->exists()) {
-                $this->error('That email already exists. No user or password was changed.');
+        $user = User::query()->updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $name,
+                'password' => Hash::make($password),
+                'email_verified_at' => now(),
+            ],
+        );
 
-                return self::FAILURE;
-            }
+        $this->info($user->wasRecentlyCreated
+            ? 'Admin user created successfully.'
+            : 'Admin user updated successfully.'
+        );
 
-            // Disabling hidden fallback prevents visible password entry on a
-            // terminal which cannot suppress echo. Passwords have no CLI options.
-            $password = $this->secret('Password', false);
-            $confirmation = $this->secret('Confirm password', false);
-            $passwordValidator = Validator::make(
-                ['password' => $password, 'password_confirmation' => $confirmation],
-                ['password' => ['required', 'string', 'confirmed', Password::defaults()]],
-            );
-
-            if ($passwordValidator->fails()) {
-                foreach ($passwordValidator->errors()->all() as $error) {
-                    $this->error($error);
-                }
-
-                return self::FAILURE;
-            }
-
-            $user = new User(['name' => $name, 'email' => $email, 'password' => Hash::make($password)]);
-            $user->email_verified_at = now();
-            $user->save();
-        } catch (QueryException) {
-            // This includes concurrent duplicate-email creation. Database errors
-            // may contain bindings, so never print or log the original exception.
-            $this->error('Admin creation failed. Check database availability and email uniqueness.');
-
-            return self::FAILURE;
-        }
-
-        $this->info('Admin user created successfully.');
-
-        $this->line('Email: '.$email);
+        $this->line('Email: ' . $email);
 
         return self::SUCCESS;
     }

@@ -16,7 +16,7 @@ final class VehicleSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            throw new \RuntimeException('Sample vehicle seeding is forbidden in production. Import only approved dealership inventory.');
+            throw new \RuntimeException('VehicleSeeder contains demo fixture data and cannot run in production.');
         }
 
         $vehicles = [

@@ -1,0 +1,6 @@
+---
+description: AutoShop production conventions, dealership UX, forms, Pixel/CAPI and safe deployments
+alwaysApply: true
+---
+
+Read `AGENTS.md`, `docs/project/PROJECT_PROFILE.md`, and the relevant files in `docs/standards/` before changing code. Protect business-lead delivery independent of Meta, `submission_id`/`event_id` deduplication, consent and English-only Meta gate, server-side CAPI validation, real inventory, secrets and deployment safety. Do not copy MS Auto Sales site identity or Pixel ID. Complete the QA checklist and describe deviations explicitly.

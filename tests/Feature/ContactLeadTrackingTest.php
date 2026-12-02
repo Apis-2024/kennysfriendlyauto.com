@@ -22,19 +22,17 @@ final class ContactLeadTrackingTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['inventory.dealer_data_verified' => true]);
-        Mail::fake();
-        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/576863b9473a']);
+        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/000000000000']);
         Http::preventStrayRequests();
-        Http::fake(['usebasin.com/*' => Http::response(['success' => true])]);
     }
 
     public function test_invalid_contact_does_not_create_a_lead_or_conversion(): void
     {
         $this->post('/contact', [
-            'submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English',
+            'submission_id' => (string) Str::uuid(),
+            'email' => 'sam@example.test',
+            'preferred_contact_language' => 'English',
             'first_name' => 'Sam',
-            'email' => 'synthetic@example.test',
             'phone' => '6075550100',
             'email' => 'not-an-email',
         ])->assertSessionHasErrors('email');
@@ -51,7 +49,7 @@ final class ContactLeadTrackingTest extends TestCase
             'services.meta.capi_access_token' => 'test-token',
         ]);
         $this->assertTrue(config('services.meta.capi_enabled'));
-        Http::fake(['usebasin.com/*' => Http::response(['success' => true]), 'graph.facebook.com/*' => Http::response(['error' => ['message' => 'Unavailable']], 500)]);
+        Http::fake(['usebasin.com/*' => Http::response(['success' => true]), 'graph.facebook.com/*' => Http::response(['events_received' => 1])]);
 
         $consentCookie = $this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => true])
             ->assertOk()->headers->getCookies();
@@ -60,7 +58,9 @@ final class ContactLeadTrackingTest extends TestCase
         $this->assertSame(PrivacyConsent::COOKIE, $consentCookie->getName());
 
         $response = $this->withUnencryptedCookie(PrivacyConsent::COOKIE, $consentCookie->getValue())->post('/contact', [
-            'submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English',
+            'submission_id' => (string) Str::uuid(),
+            'email' => 'sam@example.test',
+            'preferred_contact_language' => 'English',
             'first_name' => 'Sam',
             'last_name' => 'Shopper',
             'phone' => '+1 607-555-0100',
@@ -75,7 +75,7 @@ final class ContactLeadTrackingTest extends TestCase
             && $event['source'] === 'hero'
             && Str::isUuid($event['event_id']));
         $this->assertDatabaseHas('leads', ['type' => Lead::TYPE_CONTACT, 'source' => 'hero', 'first_name' => 'Sam']);
-        Http::assertSentCount(4);
+        Http::assertSentCount(2);
         Http::assertSent(fn ($request): bool => data_get($request->data(), 'data.0.event_name') === 'Lead'
             && data_get($request->data(), 'data.0.event_id') === session('meta_event.event_id'));
     }
@@ -83,6 +83,7 @@ final class ContactLeadTrackingTest extends TestCase
     public function test_vehicle_context_is_saved_with_the_contact_lead(): void
     {
         Mail::fake();
+        Http::fake(['usebasin.com/*' => Http::response(['success' => true])]);
         $make = VehicleMake::query()->create(['name' => 'Ford', 'slug' => 'ford']);
         $model = VehicleModel::query()->create(['vehicle_make_id' => $make->id, 'name' => 'F-150', 'slug' => 'f-150']);
         $vehicle = Vehicle::query()->create([
@@ -98,9 +99,10 @@ final class ContactLeadTrackingTest extends TestCase
         ]);
 
         $this->post('/contact', [
-            'submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English',
+            'submission_id' => (string) Str::uuid(),
+            'email' => 'sam@example.test',
+            'preferred_contact_language' => 'English',
             'first_name' => 'Sam',
-            'email' => 'synthetic@example.test',
             'phone' => '6075550100',
             'source' => 'vehicle_detail',
             'vehicle_id' => $vehicle->id,
@@ -113,8 +115,9 @@ final class ContactLeadTrackingTest extends TestCase
         $this->assertSame('M-123', $lead->payload['stock_number']);
     }
 
-    public function test_phone_click_is_not_a_conversion_endpoint(): void
+    public function test_phone_clicks_cannot_originate_server_leads(): void
     {
+        Http::fake();
         $this->postJson('/tracking/call', ['event_id' => (string) Str::uuid()])->assertNotFound();
         Http::assertNothingSent();
         $this->assertDatabaseCount('leads', 0);

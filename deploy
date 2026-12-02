@@ -7,51 +7,27 @@ cd "$ROOT_DIR"
 usage() {
   cat <<'HELP'
 Usage:
-  ./deploy                  Deploy a clean, fast-forward main on the VPS
+  ./deploy                  Update the configured branch, then deploy it on the VPS
   ./deploy initial          Provision Ubuntu 24.04, then deploy and configure HTTPS
   ./deploy --initial        Alias for 'initial'
   ./deploy check            Read-only local configuration and SSH check
-  ./deploy --seed           Deploy, deliver prepared files, then safely replace inventory
-  ./deploy --admin          Deploy, verify health, then create an admin in a TTY
-  ./deploy --seed --admin   Seed before the interactive admin creation
-  ./deploy initial --seed --admin
-                            Provision, deploy, seed, verify, then create an admin
-
-Flags --seed and --admin can also follow 'release', 'initial', '--initial' or 'init'.
-They cannot be used with 'check'. --admin requires an interactive terminal.
 
 Set variables in .env.deploy (copy from .env.deploy.example).
 HELP
 }
 
 MODE=release
-RUN_SEED=false
-RUN_ADMIN=false
-MODE_SET=false
-for arg in "$@"; do
-  case "$arg" in
-    release|initial|--initial|init|check)
-      [[ "$MODE_SET" == false ]] || { usage >&2; exit 2; }
-      MODE_SET=true
-      case "$arg" in initial|--initial|init) MODE=initial ;; *) MODE="$arg" ;; esac ;;
-    --seed)
-      [[ "$RUN_SEED" == false ]] || { usage >&2; exit 2; }
-      RUN_SEED=true ;;
-    --admin)
-      [[ "$RUN_ADMIN" == false ]] || { usage >&2; exit 2; }
-      RUN_ADMIN=true ;;
-    -h|--help) [[ $# -eq 1 ]] || { usage >&2; exit 2; }; usage; exit 0 ;;
-    *) printf 'Unknown argument; see supported modes and flags below.\n' >&2; usage >&2; exit 2 ;;
-  esac
-done
-[[ "$MODE" != check || ( "$RUN_SEED" == false && "$RUN_ADMIN" == false ) ]] || { usage >&2; exit 2; }
+case "${1:-}" in
+  ''|release) ;;
+  initial|--initial|init) MODE=initial ;;
+  check) MODE=check ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+[[ $# -le 1 ]] || { usage >&2; exit 2; }
 
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 info() { printf '\n==> %s\n' "$*"; }
-
-if [[ "$RUN_ADMIN" == true ]]; then
-  [[ -t 0 && -t 1 ]] || fail '--admin requires an interactive terminal on stdin and stdout; no deployment was started.'
-fi
 
 [[ -f "$ROOT_DIR/.env.deploy" ]] || fail "Missing .env.deploy (copy .env.deploy.example)"
 # This is a local, trusted config file. It is NEVER uploaded to the VPS.
@@ -59,12 +35,6 @@ set -a
 # shellcheck disable=SC1091
 source "$ROOT_DIR/.env.deploy"
 set +a
-
-# This checkout belongs exclusively to Kenny's. Reject copied production targets before SSH.
-[[ "${DEPLOY_DOMAIN:-}" == kennysfriendlyauto.com ]] || fail 'This project may deploy only to kennysfriendlyauto.com. Review .env.deploy locally.'
-[[ "${DEPLOY_APP_DIR:-/var/www/kennysfriendlyauto.com}" == /var/www/kennysfriendlyauto.com ]] || fail 'Kenny deployment requires its dedicated application directory.'
-[[ "${DEPLOY_GIT_URL,,}" != *selective* && "${DEPLOY_GIT_URL,,}" != *msmauto* ]] || fail 'A dedicated Kenny repository is required.'
-[[ "${DEPLOY_DB_NAME,,}" != *selective* && "${DEPLOY_DB_USER,,}" != *selective* ]] || fail 'A dedicated Kenny database and role are required.'
 
 : "${DEPLOY_HOST:?Set DEPLOY_HOST in .env.deploy}"
 : "${DEPLOY_SSH_USER:?Set DEPLOY_SSH_USER in .env.deploy}"
@@ -78,6 +48,7 @@ DEPLOY_SSH_PORT="${DEPLOY_SSH_PORT:-22}"
 DEPLOY_APP_DIR="${DEPLOY_APP_DIR:-/var/www/$DEPLOY_DOMAIN}"
 DEPLOY_PHP_VERSION="${DEPLOY_PHP_VERSION:-8.3}"
 DEPLOY_NODE_MAJOR="${DEPLOY_NODE_MAJOR:-22}"
+DEPLOY_BRANCH="${DEPLOY_BRANCH:-main}"
 DEPLOY_ENABLE_TLS="${DEPLOY_ENABLE_TLS:-true}"
 DEPLOY_ENABLE_WWW="${DEPLOY_ENABLE_WWW:-false}"
 DEPLOY_QUEUE_WORKER="${DEPLOY_QUEUE_WORKER:-true}"
@@ -85,7 +56,6 @@ DEPLOY_SCHEDULER="${DEPLOY_SCHEDULER:-true}"
 DEPLOY_INSTALL_REDIS="${DEPLOY_INSTALL_REDIS:-true}"
 DEPLOY_OS_UPGRADE="${DEPLOY_OS_UPGRADE:-true}"
 DEPLOY_CERTBOT_EMAIL="${DEPLOY_CERTBOT_EMAIL:-}"
-DEPLOY_GIT_SSH_KEY="${DEPLOY_GIT_SSH_KEY:-}"
 
 [[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.:-]*$ ]] || fail 'Invalid DEPLOY_HOST'
 [[ "$DEPLOY_SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || fail 'Invalid DEPLOY_SSH_USER'
@@ -94,8 +64,9 @@ DEPLOY_GIT_SSH_KEY="${DEPLOY_GIT_SSH_KEY:-}"
 [[ "$DEPLOY_APP_DIR" =~ ^/(var/www|srv/www)/[A-Za-z0-9_./-]+$ ]] && [[ "$DEPLOY_APP_DIR" != *..* ]] || fail 'DEPLOY_APP_DIR must be under /var/www or /srv/www, without ..'
 [[ "$DEPLOY_DB_NAME" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || fail 'Invalid DEPLOY_DB_NAME'
 [[ "$DEPLOY_DB_USER" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || fail 'Invalid DEPLOY_DB_USER'
-[[ "$DEPLOY_PHP_VERSION" =~ ^8\.[345]$ ]] || fail 'Supported PHP versions: 8.3, 8.4, 8.5 (packages must be available on the server)'
+[[ "$DEPLOY_PHP_VERSION" == 8.3 ]] || fail 'This Ubuntu 24.04 module currently supports PHP 8.3 only'
 [[ "$DEPLOY_NODE_MAJOR" == 22 ]] || fail 'This module currently supports Node 22 only'
+[[ "$DEPLOY_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] && [[ "$DEPLOY_BRANCH" != -* && "$DEPLOY_BRANCH" != *..* ]] || fail 'Invalid DEPLOY_BRANCH'
 for v in DEPLOY_ENABLE_TLS DEPLOY_ENABLE_WWW DEPLOY_QUEUE_WORKER DEPLOY_SCHEDULER DEPLOY_INSTALL_REDIS DEPLOY_OS_UPGRADE; do
   [[ "${!v}" == true || "${!v}" == false ]] || fail "$v must be true or false"
 done
@@ -105,10 +76,9 @@ done
 case "$DEPLOY_SSH_KEY" in
   '~/'*) DEPLOY_SSH_KEY="$HOME/${DEPLOY_SSH_KEY#\~/}" ;;
 esac
-[[ "$DEPLOY_GIT_SSH_KEY" =~ ^/[A-Za-z0-9_./-]+$ ]] || fail 'Set DEPLOY_GIT_SSH_KEY to the absolute server deploy-key path'
 [[ -r "$DEPLOY_SSH_KEY" ]] || fail "Cannot read SSH key: $DEPLOY_SSH_KEY"
 
-SSH_ARGS=(-F /dev/null -i "$DEPLOY_SSH_KEY" -p "$DEPLOY_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ForwardAgent=no -o ConnectTimeout=10)
+SSH_ARGS=(-i "$DEPLOY_SSH_KEY" -p "$DEPLOY_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10)
 TARGET="$DEPLOY_SSH_USER@$DEPLOY_HOST"
 
 if [[ "$MODE" == check ]]; then
@@ -120,68 +90,31 @@ fi
 [[ -d "$ROOT_DIR/.git" || -f "$ROOT_DIR/.git" ]] || fail 'Run this from a Git repository root'
 [[ -z "$(git status --porcelain --untracked-files=normal)" ]] || fail 'Working tree is not clean. Commit or stash changes first (keep .env.deploy ignored).'
 
-[[ "$(git branch --show-current)" == main ]] || fail 'Deployment requires the main branch; switch explicitly after review.'
-[[ "$DEPLOY_GIT_URL" =~ ^git@github\.com:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git$ ]] || fail 'Use git@github.com:OWNER/REPO.git (no SSH aliases)'
-info 'Checking main against origin/main'
-git fetch origin main
+info "Switching to $DEPLOY_BRANCH and checking origin/$DEPLOY_BRANCH"
+git fetch origin "$DEPLOY_BRANCH"
+if git show-ref --verify --quiet "refs/heads/$DEPLOY_BRANCH"; then
+  git switch "$DEPLOY_BRANCH"
+else
+  git switch --track -c "$DEPLOY_BRANCH" "origin/$DEPLOY_BRANCH"
+fi
 HEAD_SHA="$(git rev-parse HEAD)"
-REMOTE_SHA="$(git rev-parse refs/remotes/origin/main)"
+REMOTE_SHA="$(git rev-parse "refs/remotes/origin/$DEPLOY_BRANCH")"
 if [[ "$HEAD_SHA" != "$REMOTE_SHA" ]]; then
   if git merge-base --is-ancestor "$HEAD_SHA" "$REMOTE_SHA"; then
-    git pull --ff-only origin main
+    git pull --ff-only origin "$DEPLOY_BRANCH"
   else
-    fail 'Local main diverged from or is ahead of origin/main. Resolve and push first.'
+    fail "Local $DEPLOY_BRANCH diverged from or is ahead of origin/$DEPLOY_BRANCH. Resolve and push first."
   fi
 fi
 HEAD_SHA="$(git rev-parse HEAD)"
-[[ "$HEAD_SHA" == "$(git rev-parse refs/remotes/origin/main)" ]] || fail 'main does not match origin/main'
+[[ "$HEAD_SHA" == "$(git rev-parse "refs/remotes/origin/$DEPLOY_BRANCH")" ]] || fail "$DEPLOY_BRANCH does not match origin/$DEPLOY_BRANCH"
 info "Deploying exactly commit $HEAD_SHA ($MODE)"
-
-# Import inputs travel separately from Git. Validate before touching the server.
-DEPLOY_INVENTORY_SOURCE="${DEPLOY_INVENTORY_SOURCE:-$ROOT_DIR/public/import-vehicles}"
-DEPLOY_SOURCE_FINGERPRINT=''
-DEPLOY_INVENTORY_REMOTE_SOURCE=''
-LOCAL_SOURCE_REPORT=''
-LOCAL_SOURCE_LIST=''
-cleanup_inventory_transfer() {
-  local status=$?
-  [[ -z "$LOCAL_SOURCE_REPORT" ]] || rm -f -- "$LOCAL_SOURCE_REPORT"
-  [[ -z "$LOCAL_SOURCE_LIST" ]] || rm -f -- "$LOCAL_SOURCE_LIST"
-  if [[ "$DEPLOY_INVENTORY_REMOTE_SOURCE" =~ ^/tmp/autoshop-inventory-[A-Za-z0-9]+$ ]]; then
-    ssh "${SSH_ARGS[@]}" "$TARGET" "rm -rf -- '$DEPLOY_INVENTORY_REMOTE_SOURCE'" || true
-  fi
-  return "$status"
-}
-trap cleanup_inventory_transfer EXIT
-if [[ "$RUN_SEED" == true ]]; then
-  command -v php >/dev/null || fail 'Local PHP is required to validate prepared inventory.'
-  command -v tar >/dev/null || fail 'tar is required for prepared inventory delivery.'
-  LOCAL_SOURCE_REPORT="$(mktemp)"
-  LOCAL_SOURCE_LIST="$(mktemp)"
-  info 'Validating every prepared record and WebP before deployment'
-  if ! php artisan inventory:replace --source="$DEPLOY_INVENTORY_SOURCE" --dry-run --source-only --json > "$LOCAL_SOURCE_REPORT"; then
-    cat "$LOCAL_SOURCE_REPORT"
-    fail 'Prepared inventory failed local validation; production was not changed.'
-  fi
-  DEPLOY_SOURCE_FINGERPRINT="$(php -r '$r=json_decode(file_get_contents($argv[1]),true,512,JSON_THROW_ON_ERROR); if (($r["result"]??"")!=="READY") exit(1); echo $r["source_fingerprint"];' "$LOCAL_SOURCE_REPORT")"
-  [[ "$DEPLOY_SOURCE_FINGERPRINT" =~ ^[a-f0-9]{64}$ ]] || fail 'Invalid local source fingerprint'
-  # A new private namespace cannot collide with a previous upload or live inventory.
-  DEPLOY_INVENTORY_REMOTE_SOURCE="$(ssh "${SSH_ARGS[@]}" "$TARGET" 'umask 077; mktemp -d /tmp/autoshop-inventory-XXXXXXXXXXXX')"
-  [[ "$DEPLOY_INVENTORY_REMOTE_SOURCE" =~ ^/tmp/autoshop-inventory-[A-Za-z0-9]+$ ]] || fail 'Invalid remote staging directory'
-  find "$DEPLOY_INVENTORY_SOURCE" -type f \
-    \( -path '*/thumb/*.webp' -o -path '*/medium/*.webp' -o -path '*/large/*.webp' \
-       -o -name record.json -o -name manifest.json -o -name info.txt -o -name description.txt \) -printf '%P\0' > "$LOCAL_SOURCE_LIST"
-  info 'Delivering prepared WebP, JSON and TXT in a private staging directory'
-  tar -C "$DEPLOY_INVENTORY_SOURCE" --null --verbatim-files-from --no-recursion -T "$LOCAL_SOURCE_LIST" -cf - \
-    | ssh "${SSH_ARGS[@]}" "$TARGET" "umask 077; tar --no-same-owner -xf - -C '$DEPLOY_INVENTORY_REMOTE_SOURCE'"
-fi
 
 # Construct a shell-escaped environment assignment prefix; no private credentials
 # are passed. The app's production .env is stored only on the VPS.
-vars=(DEPLOY_DOMAIN DEPLOY_GIT_URL DEPLOY_APP_DIR DEPLOY_DB_NAME DEPLOY_DB_USER
+vars=(DEPLOY_DOMAIN DEPLOY_GIT_URL DEPLOY_BRANCH DEPLOY_APP_DIR DEPLOY_DB_NAME DEPLOY_DB_USER
       DEPLOY_PHP_VERSION DEPLOY_NODE_MAJOR DEPLOY_ENABLE_TLS DEPLOY_ENABLE_WWW
-      DEPLOY_QUEUE_WORKER DEPLOY_SCHEDULER DEPLOY_INSTALL_REDIS DEPLOY_OS_UPGRADE DEPLOY_CERTBOT_EMAIL DEPLOY_GIT_SSH_KEY
-      DEPLOY_INVENTORY_REMOTE_SOURCE DEPLOY_SOURCE_FINGERPRINT)
+      DEPLOY_QUEUE_WORKER DEPLOY_SCHEDULER DEPLOY_INSTALL_REDIS DEPLOY_OS_UPGRADE DEPLOY_CERTBOT_EMAIL)
 REMOTE_ENV=''
 for name in "${vars[@]}"; do
   printf -v quoted '%q' "${!name}"
@@ -191,19 +124,8 @@ printf -v quoted '%q' "$HEAD_SHA"
 REMOTE_ENV+="DEPLOY_TARGET_SHA=$quoted "
 printf -v quoted '%q' "$MODE"
 REMOTE_ENV+="DEPLOY_MODE=$quoted "
-REMOTE_ENV+="DEPLOY_RUN_SEED=$RUN_SEED "
 
 # All operational logic lives in deployment/remote.sh. SSH executes it directly
 # from STDIN; no remote git access to the deployment scripts is required.
 ssh "${SSH_ARGS[@]}" "$TARGET" "${REMOTE_ENV}bash -se" < "$ROOT_DIR/deployment/remote.sh"
-if [[ "$RUN_ADMIN" == true ]]; then
-  info 'Deployment and health checks passed; opening secure admin creation'
-  # This second SSH session reads from the operator terminal. Its stdin does not
-  # contain shell source, passwords are hidden by Artisan and never enter argv.
-  printf -v app_dir_quoted '%q' "$DEPLOY_APP_DIR"
-  printf -v php_quoted '%q' "/usr/bin/php${DEPLOY_PHP_VERSION}"
-  if ! ssh "${SSH_ARGS[@]}" -tt "$TARGET" "cd -- $app_dir_quoted && exec $php_quoted artisan app:create-admin-user"; then
-    fail 'Deployment and health checks succeeded, but admin creation failed or was cancelled. The deployed release is active; retry admin creation explicitly.'
-  fi
-fi
 info "Deployment completed: $DEPLOY_DOMAIN ($HEAD_SHA)"

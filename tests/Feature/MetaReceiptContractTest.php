@@ -91,10 +91,10 @@ final class MetaReceiptContractTest extends TestCase
     public function test_missing_capi_credentials_do_not_lose_a_confirmed_basin_lead(): void
     {
         Mail::fake();
-        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/576863b9473a', 'services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => null]);
+        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/000000000000', 'services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => null]);
         $id = (string) Str::uuid();
         $this->withCookie(PrivacyConsent::COOKIE, json_encode(['necessary' => true, 'analytics' => false, 'marketing' => true, 'policy_version' => PrivacyConsent::VERSION, 'updated_at' => now()->toIso8601String()]))
-            ->post('/contact', ['submission_id' => $id, 'preferred_contact_language' => 'English', 'first_name' => 'Synthetic', 'email' => 'synthetic@example.test', 'phone' => '8145550100'])
+            ->post('/contact', ['submission_id' => $id, 'first_name' => 'Synthetic', 'phone' => '8145550100', 'email' => 'synthetic@example.test', 'preferred_contact_language' => 'English'])
             ->assertSessionHasNoErrors()->assertSessionHas('success')->assertSessionHas('meta_event.event_id', $id);
         $this->assertDatabaseHas('lead_submissions', ['submission_id' => $id, 'status' => 'accepted']);
         $this->assertDatabaseCount('leads', 1);

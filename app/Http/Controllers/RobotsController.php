@@ -16,7 +16,7 @@ final class RobotsController extends Controller
             'Disallow: /admin',
             'Disallow: /login',
             '',
-            sprintf('Sitemap: %s', url('/sitemap.xml')),
+            sprintf('Sitemap: https://%s/sitemap.xml', config('site.domain')),
             '',
         ]);
 

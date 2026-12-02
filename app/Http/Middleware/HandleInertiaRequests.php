@@ -48,32 +48,34 @@ class HandleInertiaRequests extends Middleware
                         unset($event['receipt_data']);
                     }
 
-                    return $event;
+                    return is_array($event) ? $event : null;
                 },
             ],
 
             'site' => [
                 'name' => config('site.name'),
                 'short_name' => config('site.short_name'),
-                'financing_notice' => config('site.financing_notice'),
-                'warranty_title' => config('buyer_information.warranty.title'),
-                'guarantee_title' => config('buyer_information.guarantee.title'),
                 'tagline' => config('site.tagline'),
                 'domain' => config('site.domain'),
                 'phone' => config('site.phone'),
                 'phone_tel' => config('site.phone_tel'),
                 'email' => config('site.email'),
                 'address' => config('site.address'),
+                'google_place_id' => config('site.google_place_id'),
                 'maps_url' => config('site.maps_url'),
+                'maps_directions_url' => config('site.maps_directions_url'),
                 'maps_embed_url' => config('site.maps_embed_url'),
                 'city' => config('site.city'),
                 'state' => config('site.state'),
+                'state_name' => config('site.state_name'),
                 'zip' => config('site.zip'),
                 'country' => config('site.country'),
                 'business_hours' => config('site.business_hours'),
                 'opening_hours' => config('site.opening_hours'),
                 'logo' => config('site.logo'),
-                'team' => collect(config('site.team', []))->filter(fn (array $member): bool => $member['is_active'] ?? true)->sortBy('display_order')->values()->all(),
+                'legal_updated' => config('site.legal_updated'),
+                'team' => config('site.team'),
+                'team_demo' => config('site.team_demo', false),
             ],
 
             'tracking' => [

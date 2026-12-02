@@ -49,31 +49,4 @@ final class VehicleImage extends Model
             ? Storage::disk('public')->url($this->path)
             : asset('images/placeholders/product-placeholder.jpg');
     }
-
-    public function getThumbUrlAttribute(): string
-    {
-        return $this->variantUrl('thumb');
-    }
-
-    public function getMediumUrlAttribute(): string
-    {
-        return $this->variantUrl('medium');
-    }
-
-    private function variantUrl(string $variant): string
-    {
-        if (! $this->path || str_starts_with($this->path, 'http://') || str_starts_with($this->path, 'https://')) {
-            return $this->url;
-        }
-
-        $variantPath = str_replace('/large/', "/{$variant}/", $this->path);
-
-        if (str_starts_with($this->path, 'images/')) {
-            return is_file(public_path($variantPath)) ? asset($variantPath) : $this->url;
-        }
-
-        return Storage::disk('public')->exists($variantPath)
-            ? Storage::disk('public')->url($variantPath)
-            : $this->url;
-    }
 }

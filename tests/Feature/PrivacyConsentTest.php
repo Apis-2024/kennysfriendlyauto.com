@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Services\Meta\MetaCapiService;
 use App\Support\PrivacyConsent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -50,28 +48,34 @@ final class PrivacyConsentTest extends TestCase
         Http::fake();
 
         foreach (['1', '{bad json', '{"necessary":true,"analytics":false,"marketing":true,"policy_version":"1","updated_at":"2026-01-01"}'] as $forgery) {
-            app(MetaCapiService::class)->sendLead(
-                Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => $forgery, 'cookie_marketing_consent' => '1']),
-                (string) Str::uuid(), 'contact'
-            );
+            $this->withUnencryptedCookie('cookie_marketing_consent', '1')
+                ->withUnencryptedCookie(PrivacyConsent::COOKIE, $forgery)
+                ->withCredentials()->postJson('/tracking/call', [
+                    'event_id' => '71598f53-9d30-4ad9-84f3-919e1c2a1254',
+                    'source' => 'header',
+                    'event_source_url' => 'https://msautosales-ne.com/',
+                ])->assertNotFound();
         }
 
         Http::assertNothingSent();
     }
 
-    public function test_rejection_and_revocation_stop_future_server_events(): void
+    public function test_rejection_and_revocation_stop_future_server_events_and_retired_phone_endpoint_is_unavailable(): void
     {
-        config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => '123456789', 'services.meta.capi_access_token' => 'test']);
+        config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => 'test', 'services.meta.capi_access_token' => 'test']);
         Http::fake(['graph.facebook.com/*' => Http::response(['events_received' => 1])]);
 
-        foreach ([true, false] as $marketing) {
-            $preferences = $this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => $marketing])->assertOk()->json('preferences');
-            app(MetaCapiService::class)->sendLead(
-                Request::create('/contact', 'POST', [], [PrivacyConsent::COOKIE => json_encode($preferences)]),
-                (string) Str::uuid(), 'contact'
-            );
-            Http::assertSentCount(1);
-        }
+        $accepted = $this->consentCookie($this->postJson('/privacy/consent', ['analytics' => true, 'marketing' => true])->assertOk());
+        $this->withUnencryptedCookie(PrivacyConsent::COOKIE, $accepted->getValue())
+            ->withCredentials()->postJson('/tracking/call', $this->phoneEvent())->assertNotFound();
+        Http::assertNothingSent();
+
+        $rejectedResponse = $this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => false])
+            ->assertOk()->assertJsonPath('preferences.marketing', false);
+        $rejected = $this->consentCookie($rejectedResponse);
+        $this->withUnencryptedCookie(PrivacyConsent::COOKIE, $rejected->getValue())
+            ->withCredentials()->postJson('/tracking/call', $this->phoneEvent())->assertNotFound();
+        Http::assertNothingSent();
     }
 
     public function test_attribution_cookies_are_not_written_before_marketing_consent(): void
@@ -89,20 +93,21 @@ final class PrivacyConsentTest extends TestCase
     {
         Mail::fake();
         config(['services.meta.capi_enabled' => true, 'services.meta.pixel_id' => 'test', 'services.meta.capi_access_token' => 'test']);
-        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/576863b9473a']);
+        config(['services.usebasin.endpoint' => 'https://usebasin.com/f/000000000000']);
         Http::fake(['usebasin.com/*' => Http::response(['success' => true])]);
 
         $rejected = $this->consentCookie($this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => false])->assertOk());
         $this->withUnencryptedCookie(PrivacyConsent::COOKIE, $rejected->getValue())->post('/contact', [
-            'submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English',
+            'submission_id' => (string) Str::uuid(),
+            'email' => 'alex@example.test',
+            'preferred_contact_language' => 'Español',
             'first_name' => 'Alex',
-            'email' => 'synthetic@example.test',
             'phone' => '6075550100',
             'source' => 'contact',
             'message' => 'Please call me about a vehicle.',
         ])->assertRedirect();
 
-        $this->assertDatabaseHas('leads', ['first_name' => 'Alex', 'email' => 'synthetic@example.test', 'phone' => '6075550100']);
+        $this->assertDatabaseHas('leads', ['first_name' => 'Alex', 'phone' => '6075550100']);
         $this->assertFalse(session('meta_event.marketing_consent_at_event'));
         Http::assertSentCount(1);
         Http::assertNotSent(fn ($request) => str_contains($request->url(), 'graph.facebook.com'));
@@ -120,12 +125,44 @@ final class PrivacyConsentTest extends TestCase
         $this->assertLessThan(time(), $utmCookie->getExpiresTime());
     }
 
-    public function test_first_landing_attribution_is_captured_when_consent_is_saved(): void
+    public function test_legacy_consent_cookie_is_accepted_and_replaced_and_pending_attribution_is_persisted(): void
     {
-        $this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => true, 'attribution' => ['utm_source' => 'approved-ad', 'utm_campaign' => 'campaign', 'fbclid' => 'click-id']])
-            ->assertOk()->assertCookie('utm_source', 'approved-ad')->assertCookie('utm_campaign', 'campaign')->assertCookie('_fbc');
-        $this->postJson('/privacy/consent', ['analytics' => false, 'marketing' => false, 'attribution' => ['utm_source' => 'ad']])
-            ->assertOk()->assertCookieExpired('utm_source');
+        $this->assertSame('ms_auto_privacy_preferences', PrivacyConsent::COOKIE);
+        $this->assertSame('msm_privacy_preferences', PrivacyConsent::LEGACY_COOKIE);
+
+        $legacyPayload = (string) json_encode([
+            'necessary' => true,
+            'analytics' => true,
+            'marketing' => true,
+            'policy_version' => PrivacyConsent::VERSION,
+            'updated_at' => now()->toIso8601String(),
+        ]);
+        $this->withCookie(PrivacyConsent::LEGACY_COOKIE, $legacyPayload)
+            ->get('/')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('privacyConsent.marketing', true)
+                ->where('privacyConsent.analytics', true));
+
+        $response = $this->postJson('/privacy/consent', [
+            'analytics' => true,
+            'marketing' => true,
+            'attribution' => [
+                'utm_source' => 'facebook',
+                'utm_medium' => 'paid_social',
+                'utm_campaign' => 'nebraska_trucks',
+                'fbclid' => 'IwAR1234567890abcdef',
+            ],
+        ])->assertOk();
+
+        $response->assertCookie('utm_source', 'facebook')
+            ->assertCookie('utm_medium', 'paid_social')
+            ->assertCookie('utm_campaign', 'nebraska_trucks')
+            ->assertCookie('_fbc');
+
+        $legacyCookie = collect($response->headers->getCookies())->first(fn ($c) => $c->getName() === PrivacyConsent::LEGACY_COOKIE);
+        $this->assertNotNull($legacyCookie);
+        $this->assertLessThan(time(), $legacyCookie->getExpiresTime());
     }
 
     private function consentCookie($response): Cookie
@@ -134,5 +171,14 @@ final class PrivacyConsentTest extends TestCase
         $this->assertNotNull($cookie);
 
         return $cookie;
+    }
+
+    private function phoneEvent(): array
+    {
+        return [
+            'event_id' => '71598f53-9d30-4ad9-84f3-919e1c2a1254',
+            'source' => 'top_bar',
+            'event_source_url' => 'https://msautosales-ne.com/',
+        ];
     }
 }

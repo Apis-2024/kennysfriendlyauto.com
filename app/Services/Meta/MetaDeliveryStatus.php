@@ -9,6 +9,7 @@ enum MetaDeliveryStatus: string
 {
     case Disabled = 'disabled';
     case ConsentRequired = 'consent_required';
+    case LanguageExcluded = 'language_excluded';
     case InvalidConfiguration = 'invalid_configuration';
     case Accepted = 'accepted';
     case Rejected = 'rejected';

@@ -11,6 +11,15 @@ let searchKey = '';
 let searchTime = 0;
 let vehicleKey = '';
 
+const cleanEmail = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+const cleanName = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+const cleanPhone = (value) => {
+    if (typeof value !== 'string') return '';
+    const digits = value.replace(/\D/g, '');
+    if (!digits) return '';
+    return digits.length === 10 ? `1${digits}` : digits;
+};
+
 export const trackPageView = () => {
     if (!ready()) return;
     const key = location.pathname + location.search;
@@ -19,7 +28,7 @@ export const trackPageView = () => {
     vehicleKey = '';
     window.fbq('track', 'PageView', {}, { eventID: uuid() });
 };
-// Form opens do not convert; a telephone link click is measured separately as Call.
+// Form opens and phone clicks are not confirmed conversions in the customer specification.
 export const trackContactFormOpen = () => {};
 export const trackPhoneLead = (source = 'unknown') => {
     if (!ready()) return;
@@ -27,27 +36,26 @@ export const trackPhoneLead = (source = 'unknown') => {
     window.fbq('trackCustom', 'Call', { call_source: callSource }, { eventID: uuid() });
 };
 export const trackLead = (event) => {
-    if (!ready() || !event?.marketing_consent_at_event || !event?.event_id || sentLeadIds.has(event.event_id)) return;
+    if (!ready() || event?.meta_language_eligible !== true || !event?.marketing_consent_at_event || !event?.event_id || sentLeadIds.has(event.event_id)) return;
     const key = `meta-lead:${event.event_id}`;
     try { if (sessionStorage.getItem(key)) return; } catch { /* memory fallback */ }
     sentLeadIds.add(event.event_id);
     try { sessionStorage.setItem(key, '1'); } catch { /* memory fallback */ }
     const receipt = event.receipt_data && typeof event.receipt_data === 'object' ? event.receipt_data : {};
     const advancedMatching = {
-        em: typeof receipt.email === 'string' ? receipt.email.trim().toLowerCase() : '',
-        external_id: receipt.external_id,
-        fn: typeof receipt.first_name === 'string' ? receipt.first_name.toLowerCase().replace(/[\s\p{P}\p{S}\d]+/gu, '') : '',
-        ln: typeof receipt.last_name === 'string' ? receipt.last_name.toLowerCase().replace(/[\s\p{P}\p{S}\d]+/gu, '') : '',
-        ph: typeof receipt.phone === 'string' ? (() => {
-            const digits = receipt.phone.replace(/\D/g, '');
-            return digits.length === 10 ? `1${digits}` : digits;
-        })() : '',
+        em: cleanEmail(receipt.email),
+        external_id: typeof receipt.external_id === 'string' ? receipt.external_id.trim() : '',
+        fbp: typeof receipt.fbp === 'string' && /^fb\.[0-9]+\.[0-9]+\.[A-Za-z0-9_-]{1,255}$/.test(receipt.fbp) ? receipt.fbp : '',
+        fbc: typeof receipt.fbc === 'string' && /^fb\.[0-9]+\.[0-9]+\.[A-Za-z0-9_-]{1,255}$/.test(receipt.fbc) ? receipt.fbc : '',
+        fn: cleanName(receipt.first_name),
+        ln: cleanName(receipt.last_name),
+        ph: cleanPhone(receipt.phone),
     };
     const matchingData = Object.fromEntries(Object.entries(advancedMatching)
-        .filter(([, value]) => typeof value === 'string' && value.trim())
-        .map(([key, value]) => [key, value.trim()]));
-    if (Object.keys(matchingData).length && window.__msmMetaPixelId) {
-        window.fbq('init', window.__msmMetaPixelId, matchingData);
+        .filter(([, value]) => typeof value === 'string' && value.length > 0));
+    if (Object.keys(matchingData).length && window.__msAutoMetaPixelId) {
+        // Supported Meta Pixel Manual Advanced Matching API for deferred user data (Selective Wheels reference & Leo CAPI v2.0 Section 5.2).
+        window.fbq('init', window.__msAutoMetaPixelId, matchingData);
     }
     const customData = {
         ...(event.custom_data || {}),
@@ -59,7 +67,7 @@ export const trackLead = (event) => {
 };
 export const confirmServerLead = (event) => {
     if (typeof window === 'undefined' || !hasMarketingConsent() || event?.event_name !== 'Lead'
-        || !event.marketing_consent_at_event || !validEventId(event.event_id) || serverLeadIds.has(event.event_id)) return;
+        || event.meta_language_eligible !== true || !event.marketing_consent_at_event || !validEventId(event.event_id) || serverLeadIds.has(event.event_id)) return;
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
     const receipt = { event_name: 'Lead', event_id: event.event_id };
     if (event.receipt_data && typeof event.receipt_data === 'object') {
@@ -83,10 +91,7 @@ export const confirmServerLead = (event) => {
             return;
         }
         // Consume the receipt body so DevTools and the browser retain the CAPI result.
-        const result = await response.json();
-        // HTTP 200 can acknowledge a saved lead while CAPI delivery is still pending.
-        if (result?.delivered === false) serverLeadIds.delete(event.event_id);
-        return result;
+        return response.json();
     }).catch(() => { serverLeadIds.delete(event.event_id); });
 };
 export const trackVehicleView = (vehicle) => {

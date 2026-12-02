@@ -12,7 +12,7 @@ final class SyncGoogleReviewsCommand extends Command
 {
     protected $signature = 'app:google-reviews:sync';
 
-    protected $description = 'Sync Google Business reviews from Google Places API.';
+    protected $description = 'Compatibility command: persistent Google review sync is disabled by Places API policy.';
 
     public function handle(GooglePlacesReviewSyncService $service): int
     {

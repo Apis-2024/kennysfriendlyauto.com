@@ -27,8 +27,8 @@ abstract class LeadRequest extends FormRequest
         return [
             'submission_id' => ['required', 'uuid'],
             'website' => ['nullable', 'string', 'max:0'],
-            'preferred_contact_language' => ['required', 'string', 'in:English,Español'],
             ...$this->leadRules(),
+            'preferred_contact_language' => ['required', 'string', 'in:English,Español'],
             'phone' => ['bail', 'required', 'string', 'max:32', function (string $attribute, mixed $value, Closure $fail): void {
                 $digits = preg_replace('/\D/', '', (string) $value);
                 if (! preg_match('/\A[0-9]{10}\z/', (string) $value) || strlen($digits) !== 10) {

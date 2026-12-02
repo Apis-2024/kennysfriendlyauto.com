@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CaptureMetaAttribution;
+use App\Http\Middleware\EnsureCatalogPreviewAccess;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'catalog.preview' => EnsureCatalogPreviewAccess::class,
+        ]);
         $middleware->encryptCookies(except: ['_fbp', '_fbc', 'cookie_marketing_consent']);
         $middleware->web(append: [
             CaptureMetaAttribution::class,

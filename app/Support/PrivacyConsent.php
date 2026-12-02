@@ -9,7 +9,9 @@ use Illuminate\Http\Request;
 
 final class PrivacyConsent
 {
-    public const COOKIE = 'msm_privacy_preferences';
+    public const COOKIE = 'ms_auto_privacy_preferences';
+
+    public const LEGACY_COOKIE = 'msm_privacy_preferences';
 
     public const VERSION = '2';
 
@@ -18,6 +20,9 @@ final class PrivacyConsent
     public static function fromRequest(Request $request): ?array
     {
         $raw = $request->cookie(self::COOKIE);
+        if (! is_string($raw)) {
+            $raw = $request->cookie(self::LEGACY_COOKIE);
+        }
         if (! is_string($raw)) {
             return null;
         }

@@ -26,7 +26,7 @@ final class VehicleMakeSeeder extends Seeder
         ];
 
         foreach ($makes as $make) {
-            VehicleMake::query()->firstOrCreate(
+            VehicleMake::query()->updateOrCreate(
                 ['slug' => Str::slug($make)],
                 [
                     'name' => $make,

@@ -39,15 +39,30 @@ final class InventoryController extends Controller
 
     public function __invoke(Request $request): Response
     {
+        $catalogPreview = $request->attributes->getBoolean('catalog_preview');
+        $vehicleQuery = static fn () => Vehicle::query()->when(
+            $catalogPreview,
+            static fn ($query) => $query->where('stock_number', 'like', config('inventory.preview.stock_prefix').'%'),
+            static fn ($query) => $query->where('is_active', true)->where('status', Vehicle::STATUS_AVAILABLE),
+        );
+        $scopeVehicles = static function ($query) use ($catalogPreview): void {
+            $query->when(
+                $catalogPreview,
+                static fn ($previewQuery) => $previewQuery->where('stock_number', 'like', config('inventory.preview.stock_prefix').'%'),
+                static fn ($publicQuery) => $publicQuery->where('is_active', true)->where('status', Vehicle::STATUS_AVAILABLE),
+            );
+        };
+
         $filters = [
+            'q' => mb_substr(trim($request->string('q')->toString()), 0, 120),
             'make' => $request->string('make')->toString(),
             'model' => $request->string('model')->toString(),
             'year_from' => $request->integer('year_from') ?: null,
             'year_to' => $request->integer('year_to') ?: null,
             'price_min' => $request->integer('price_min') ?: null,
             'price_max' => $request->integer('price_max') ?: null,
-            'mileage_min' => config('inventory.dealer_data_verified') ? ($request->integer('mileage_min') ?: null) : null,
-            'mileage_max' => config('inventory.dealer_data_verified') ? ($request->integer('mileage_max') ?: null) : null,
+            'mileage_min' => $request->integer('mileage_min') ?: null,
+            'mileage_max' => $request->integer('mileage_max') ?: null,
             'body_type' => $request->string('body_type')->toString(),
             'transmission' => $request->string('transmission')->toString(),
             'drivetrain' => $request->string('drivetrain')->toString(),
@@ -55,17 +70,27 @@ final class InventoryController extends Controller
             'sort' => $request->string('sort')->toString() ?: 'newest',
         ];
 
-        if (! config('inventory.dealer_data_verified') && str_starts_with($filters['sort'], 'mileage_')) {
-            $filters['sort'] = 'newest';
-        }
-
-        $vehicles = Vehicle::query()
+        $vehicles = $vehicleQuery()
             ->with([
                 'make:id,name,slug',
                 'vehicleModel:id,vehicle_make_id,name,slug',
             ])
-            ->where('is_active', true)
-            ->where('status', Vehicle::STATUS_AVAILABLE)
+            ->when($filters['q'] !== '', static function ($query) use ($filters): void {
+                $query->where(static function ($search) use ($filters): void {
+                    $rawTerm = mb_strtolower($filters['q']);
+                    $term = '%'.$rawTerm.'%';
+                    $normalizedStockTerm = ltrim($rawTerm, "# \t\n\r\0\x0B");
+
+                    $search->whereRaw('LOWER(name) LIKE ?', [$term])
+                        ->orWhereRaw('LOWER(stock_number) LIKE ?', [$term]);
+
+                    if ($normalizedStockTerm !== '' && $normalizedStockTerm !== $rawTerm) {
+                        $normalizedLike = '%'.$normalizedStockTerm.'%';
+                        $search->orWhereRaw('LOWER(stock_number) LIKE ?', [$normalizedLike])
+                            ->orWhereRaw('LOWER(name) LIKE ?', [$normalizedLike]);
+                    }
+                });
+            })
             ->when($filters['make'] !== '', function ($query) use ($filters): void {
                 $query->whereHas('make', static function ($makeQuery) use ($filters): void {
                     $makeQuery->where('slug', $filters['make']);
@@ -98,7 +123,11 @@ final class InventoryController extends Controller
                 $query->where('body_type', $filters['body_type']);
             })
             ->when($filters['transmission'] !== '', static function ($query) use ($filters): void {
-                $query->where('transmission', $filters['transmission']);
+                $needle = mb_strtolower($filters['transmission']);
+                $query->where(static function ($sub) use ($filters, $needle): void {
+                    $sub->where('transmission', $filters['transmission'])
+                        ->orWhereRaw('LOWER(transmission) LIKE ?', ['%'.$needle.'%']);
+                });
             })
             ->when($filters['drivetrain'] !== '', static function ($query) use ($filters): void {
                 $query->where('drivetrain', $filters['drivetrain']);
@@ -125,8 +154,9 @@ final class InventoryController extends Controller
                 'name' => $vehicle->name,
                 'slug' => $vehicle->slug,
                 'year' => $vehicle->year,
+                'condition' => ucfirst((string) $vehicle->condition),
                 'price' => $vehicle->formatted_price,
-                'mileage' => $vehicle->public_mileage,
+                'mileage' => $vehicle->formatted_mileage,
                 'image' => $vehicle->main_image_medium_url ?? $vehicle->main_image_url,
                 'make' => $vehicle->make?->name,
                 'model' => $vehicle->vehicleModel?->name,
@@ -134,16 +164,36 @@ final class InventoryController extends Controller
                 'transmission' => self::TRANSMISSIONS[$vehicle->transmission] ?? $vehicle->transmission,
                 'drivetrain' => self::DRIVETRAINS[$vehicle->drivetrain] ?? $vehicle->drivetrain,
                 'exterior_color' => $vehicle->exterior_color,
-                'stock_number' => $vehicle->public_stock_number,
+                'stock_number' => $vehicle->stock_number,
+                'is_demo' => str_starts_with((string) $vehicle->stock_number, 'MS-DEMO-'),
             ]);
+
+        $bodyCounts = $vehicleQuery()
+            ->whereIn('body_type', array_keys(self::BODY_TYPES))
+            ->selectRaw('body_type, COUNT(*) as vehicle_count')
+            ->groupBy('body_type')
+            ->orderByDesc('vehicle_count')
+            ->get()
+            ->map(static fn (Vehicle $vehicle): array => [
+                'type' => $vehicle->body_type,
+                'label' => self::BODY_TYPES[$vehicle->body_type] ?? $vehicle->body_type,
+                'count' => (int) $vehicle->vehicle_count,
+            ])
+            ->values()
+            ->toArray();
+
+        $totalAvailableCount = $vehicleQuery()->count();
 
         return Inertia::render('Inventory/Index', [
             'vehicles' => $paginatedVehicles,
+            'bodyCounts' => $bodyCounts,
+            'totalAvailableCount' => $totalAvailableCount,
+            'catalogPreview' => $catalogPreview,
             'filters' => $filters,
             'filterOptions' => [
-                'mileageAvailable' => (bool) config('inventory.dealer_data_verified'),
                 'makes' => VehicleMake::query()
                     ->where('is_active', true)
+                    ->whereHas('vehicles', $scopeVehicles)
                     ->orderBy('name')
                     ->get(['name', 'slug'])
                     ->toArray(),
@@ -151,6 +201,7 @@ final class InventoryController extends Controller
                 'models' => VehicleModel::query()
                     ->with('make:id,slug')
                     ->where('is_active', true)
+                    ->whereHas('vehicles', $scopeVehicles)
                     ->orderBy('name')
                     ->get()
                     ->map(static fn (VehicleModel $model): array => [
@@ -165,9 +216,7 @@ final class InventoryController extends Controller
                 'transmissions' => self::TRANSMISSIONS,
                 'drivetrains' => self::DRIVETRAINS,
 
-                'colors' => Vehicle::query()
-                    ->where('is_active', true)
-                    ->where('status', Vehicle::STATUS_AVAILABLE)
+                'colors' => $vehicleQuery()
                     ->whereNotNull('exterior_color')
                     ->where('exterior_color', '!=', '')
                     ->distinct()

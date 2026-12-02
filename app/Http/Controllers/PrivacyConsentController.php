@@ -41,6 +41,7 @@ final class PrivacyConsentController extends Controller
             'lax',
         ));
 
+        Cookie::queue(Cookie::forget(PrivacyConsent::LEGACY_COOKIE));
         Cookie::queue(Cookie::forget('cookie_consent_status'));
         Cookie::queue(Cookie::forget('cookie_marketing_consent'));
 

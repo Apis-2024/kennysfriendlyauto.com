@@ -23,7 +23,6 @@ final class CapiLeadDeliveryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['inventory.dealer_data_verified' => true]);
         Mail::fake();
         $this->withCredentials()->withSession(['capi_test' => true]);
         $this->withCookie(config('session.cookie'), session()->getId());
@@ -45,7 +44,7 @@ final class CapiLeadDeliveryTest extends TestCase
         $make = VehicleMake::create(['name' => 'Ford', 'slug' => 'ford']);
         $model = VehicleModel::create(['vehicle_make_id' => $make->id, 'name' => 'Focus', 'slug' => 'focus']);
         $vehicle = Vehicle::create(['vehicle_make_id' => $make->id, 'vehicle_model_id' => $model->id,
-            'name' => '2020 Ford Focus', 'slug' => '2020-ford-focus', 'stock_number' => 'KFS001',
+            'name' => '2020 Ford Focus', 'slug' => '2020-ford-focus', 'stock_number' => 'SW001',
             'year' => 2020, 'price' => 15000, 'is_active' => true, 'status' => Vehicle::STATUS_AVAILABLE]);
         $data = $this->data();
         $this->post('/contact', [...$data, 'vehicle_id' => $vehicle->id])->assertSessionHasNoErrors();
@@ -54,9 +53,9 @@ final class CapiLeadDeliveryTest extends TestCase
         $this->assertSame([
             'email' => $submission->lead->email, 'phone' => $submission->lead->phone,
             'first_name' => $submission->lead->first_name, 'last_name' => $submission->lead->last_name,
-            'external_id' => 'lead:'.$submission->lead->id,
+            'external_id' => 'lead:'.$submission->lead_id,
             'fbp' => 'fb.1.1793960000000.123', 'fbc' => 'fb.1.1793960000000.synthetic-click',
-            'content_id' => 'KFS001', 'currency' => 'USD', 'price' => 15000, 'test_event_code' => '',
+            'content_id' => 'SW001', 'currency' => 'USD', 'price' => 15000, 'test_event_code' => '',
         ], $receipt);
         $this->assertNotNull($submission->capi_sent_at);
         $this->assertArrayNotHasKey('receipt_data', $submission->meta_event);
@@ -145,6 +144,6 @@ final class CapiLeadDeliveryTest extends TestCase
 
     private function data(): array
     {
-        return ['submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English', 'first_name' => 'Synthetic', 'last_name' => 'Customer', 'email' => 'synthetic@example.test', 'phone' => '8145550100'];
+        return ['submission_id' => (string) Str::uuid(), 'first_name' => 'Synthetic', 'last_name' => 'Customer', 'email' => 'synthetic@example.test', 'phone' => '8145550100', 'preferred_contact_language' => 'English'];
     }
 }

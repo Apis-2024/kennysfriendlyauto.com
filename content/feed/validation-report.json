@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T11:29:45Z",
+  "status": "failed",
+  "stats": {
+    "vehicle_directories": 18,
+    "excel_rows": 18,
+    "matched": 18,
+    "prepared": 16,
+    "skipped": 2,
+    "source_photos": 1022,
+    "processed_photos": 1022,
+    "created_webp": 0,
+    "reused_webp": 3066,
+    "source_bytes": 443713318,
+    "output_bytes": 140417468
+  },
+  "issue_counts": {
+    "excel_our_vin_differs": 18,
+    "price_difference": 12,
+    "info_price_difference": 15,
+    "mileage_difference": 13,
+    "info_mileage_difference": 16,
+    "missing_photo": 13,
+    "truncated_description": 13,
+    "source_unavailable": 1,
+    "invalid_price": 1,
+    "excel_name_conflict": 1
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN JTJAM7BX4M5294651 differs from ORIG VIN JTJAM7BX4M5294181; ORIG VIN was retained.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $30,999.00 differs from record.json source price $41,398.00.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $30,999.00 differs from info.txt source price $41,398.00.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 60,733 differs from record.json mileage 62,158.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 60,733 differs from info.txt mileage 62,158.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2021 Lexus GX 460/photos site/043.jpg",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2021 Lexus GX 460"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 5YJSA1E62MF450894 differs from ORIG VIN 5YJSA1E62MF439958; ORIG VIN was retained.",
+      "vehicle": "2021 Tesla Model S Plaid"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $32,499.00 differs from info.txt source price $42,990.00.",
+      "vehicle": "2021 Tesla Model S Plaid"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 78,021 differs from info.txt mileage 121,524.",
+      "vehicle": "2021 Tesla Model S Plaid"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 1G1YC3D4XN5110064 differs from ORIG VIN 1G1YB3D43N5119515; ORIG VIN was retained.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $44,999.00 differs from record.json source price $66,399.00.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $44,999.00 differs from info.txt source price $66,399.00.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 30,568 differs from record.json mileage 30,567.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 30,568 differs from info.txt mileage 30,567.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2022 Chevrolet Corvette Stingray/photos site/045.jpg",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2022 Chevrolet Corvette Stingray"
+    },
+    {
+      "severity": "error",
+      "code": "source_unavailable",
+      "message": "Source explicitly marks the vehicle unavailable; it will not be published.",
+      "vehicle": "2022 Tesla Model X Plaid [T337611]"
+    },
+    {
+      "severity": "error",
+      "code": "invalid_price",
+      "message": "Excel row 23 has no unambiguous positive Our Price.",
+      "vehicle": "2022 Tesla Model X Plaid [T337611]"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 7SAXCBE6XNF354649 differs from ORIG VIN 7SAXCBE6XNF337611; ORIG VIN was retained.",
+      "vehicle": "2022 Tesla Model X Plaid [T337611]"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 7SAYGDEE4NF459120 differs from ORIG VIN 7SAYGDEE4NF312957; ORIG VIN was retained.",
+      "vehicle": "2022 Tesla Model Y Long Range"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $18,249.00 differs from info.txt source price $25,990.00.",
+      "vehicle": "2022 Tesla Model Y Long Range"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 75,262 differs from info.txt mileage 97,443.",
+      "vehicle": "2022 Tesla Model Y Long Range"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 5UXCY6C07P9R85020 differs from ORIG VIN 5UXCY6C07P9R78956; ORIG VIN was retained.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $34,999.00 differs from record.json source price $49,899.00.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $34,999.00 differs from info.txt source price $49,899.00.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 38,751 differs from record.json mileage 32,963.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 38,751 differs from info.txt mileage 32,963.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 BMW X6 xDrive40i/photos site/045.jpg",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2023 BMW X6 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 1GYS4FKLXPR498733 differs from ORIG VIN 1GYS4FKLXPR509777; ORIG VIN was retained.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $49,999.00 differs from record.json source price $70,099.00.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $49,999.00 differs from info.txt source price $70,099.00.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 50,172 differs from record.json mileage 43,480.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 50,172 differs from info.txt mileage 43,480.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Cadillac Escalade Sport/photos site/045.jpg",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2023 Cadillac Escalade Sport"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN W1KZF8DB5PB146530 differs from ORIG VIN W1KZF8DB5PB100180; ORIG VIN was retained.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $30,499.00 differs from record.json source price $42,399.00.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $30,499.00 differs from info.txt source price $42,399.00.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 17,126 differs from record.json mileage 6,469.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 17,126 differs from info.txt mileage 6,469.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz E-Class E 350/photos site/042.jpg",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz E-Class E 350/photos site/045.jpg",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2023 Mercedes-Benz E-Class E 350"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN W1KCG4EB3PA032039 differs from ORIG VIN W1KCG4EB3PA032154; ORIG VIN was retained.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $32,499.00 differs from record.json source price $44,398.00.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $32,499.00 differs from info.txt source price $44,398.00.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 22,438 differs from record.json mileage 48,873.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 22,438 differs from info.txt mileage 48,873.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Mercedes-Benz EQS 580/photos site/045.jpg",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2023 Mercedes-Benz EQS 580"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 1C6SRFU92PN500479 differs from ORIG VIN 1C6SRFU92PN579894; ORIG VIN was retained.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $62,499.00 differs from record.json source price $89,199.00.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $62,499.00 differs from info.txt source price $89,199.00.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 12,430 differs from record.json mileage 14,444.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 12,430 differs from info.txt mileage 14,444.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2023 Ram 1500 TRX/photos site/049.jpg",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2023 Ram 1500 TRX"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 5YJ3E1EA4PF409748 differs from ORIG VIN 5YJ3E1EA4PF490895; ORIG VIN was retained.",
+      "vehicle": "2023 Tesla Model 3 Base"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $20,499.00 differs from info.txt source price $27,490.00.",
+      "vehicle": "2023 Tesla Model 3 Base"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 44,068 differs from info.txt mileage 37,410.",
+      "vehicle": "2023 Tesla Model 3 Base"
+    },
+    {
+      "severity": "error",
+      "code": "excel_name_conflict",
+      "message": "Excel row 24 name '2022 Tesla Model X' conflicts with year 2023, model Model 3.",
+      "vehicle": "2023 Tesla Model 3 Performance"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 5YJ3E1EC0PF635075 differs from ORIG VIN 5YJ3E1EC0PF619801; ORIG VIN was retained.",
+      "vehicle": "2023 Tesla Model 3 Performance"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN W1KAF4HB5RR228641 differs from ORIG VIN W1KAF4HB5RR198332; ORIG VIN was retained.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $26,499.00 differs from record.json source price $36,699.00.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $26,499.00 differs from info.txt source price $36,699.00.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 21,564 differs from record.json mileage 20,280.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 21,564 differs from info.txt mileage 20,280.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2024 Mercedes-Benz C-Class C 300"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 4JGFF5KE2RB203774 differs from ORIG VIN 4JGFF5KE2RB054167; ORIG VIN was retained.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $43,999.00 differs from record.json source price $61,398.00.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $43,999.00 differs from info.txt source price $61,398.00.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 39,321 differs from record.json mileage 36,163.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 39,321 differs from info.txt mileage 36,163.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Mercedes-Benz GLS GLS 450/photos site/044.jpg",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2024 Mercedes-Benz GLS GLS 450"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 1V2JR2CA9RC527295 differs from ORIG VIN 1V2JR2CA9RC576237; ORIG VIN was retained.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $18,999.00 differs from record.json source price $25,899.00.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $18,999.00 differs from info.txt source price $25,899.00.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 40,065 differs from record.json mileage 39,805.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 40,065 differs from info.txt mileage 39,805.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Atlas 2.0T SE w Technology/photos site/042.jpg",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2024 Volkswagen Atlas 2.0T SE w Technology"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 3VW2T7BU0RM072462 differs from ORIG VIN 3VW2T7BU0RM030938; ORIG VIN was retained.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $18,999.00 differs from record.json source price $26,899.00.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $18,999.00 differs from info.txt source price $26,899.00.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 13,558 differs from record.json mileage 13,031.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 13,558 differs from info.txt mileage 13,031.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Jetta GLI 2.0T Autobahn/photos site/043.jpg",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2024 Volkswagen Jetta GLI 2.0T Autobahn/photos site/046.jpg",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2024 Volkswagen Jetta GLI 2.0T Autobahn"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 5UX23EU05T9380829 differs from ORIG VIN 5UX23EU05T9158310; ORIG VIN was retained.",
+      "vehicle": "2026 BMW X5 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 17,265 differs from record.json mileage 19,340.",
+      "vehicle": "2026 BMW X5 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 17,265 differs from info.txt mileage 19,340.",
+      "vehicle": "2026 BMW X5 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2026 BMW X5 xDrive40i"
+    },
+    {
+      "severity": "warning",
+      "code": "excel_our_vin_differs",
+      "message": "Excel Our VIN 7PDSGBBP0TN093709 differs from ORIG VIN 7PDSGBBP0TN086064; ORIG VIN was retained.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "price_difference",
+      "message": "Excel price $64,999.00 differs from record.json source price $96,099.00.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "info_price_difference",
+      "message": "Excel price $64,999.00 differs from info.txt source price $96,099.00.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "mileage_difference",
+      "message": "Excel mileage 3,121 differs from record.json mileage 10,558.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "info_mileage_difference",
+      "message": "Excel mileage 3,121 differs from info.txt mileage 10,558.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "missing_photo",
+      "message": "Listed site photo is missing: /home/zaur/Documents/Project/AutoProjects/msautosales-ne.com/content/2026 Rivian R1S Tri Motor Max Pack/photos site/047.jpg",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    },
+    {
+      "severity": "warning",
+      "code": "truncated_description",
+      "message": "Source description appears truncated; a neutral description was generated from verified facts.",
+      "vehicle": "2026 Rivian R1S Tri Motor Max Pack"
+    }
+  ]
+}

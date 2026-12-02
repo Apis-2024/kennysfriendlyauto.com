@@ -137,7 +137,7 @@ GRANT ALL PRIVILEGES ON DATABASE
 vehicle_catalog TO vehicle_catalog_user;
 ```
 
-Update the local `.env` with your database settings:
+Update `.env.carsforlessct` if needed:
 
 ```env
 DB_CONNECTION=pgsql
@@ -151,7 +151,7 @@ DB_PASSWORD=vehicle_catalog_password
 Run migrations and seeders:
 
 ```bash
-php artisan migrate
+php artisan migrate:fresh --seed
 ```
 
 Create storage symlink:
@@ -287,10 +287,10 @@ Clear cache:
 php artisan optimize:clear
 ```
 
-Apply pending migrations without resetting data:
+Rebuild database with seed data:
 
 ```bash
-php artisan migrate
+php artisan migrate:fresh --seed
 ```
 
 Build frontend assets:
@@ -360,26 +360,6 @@ Possible next steps:
 
 ### [Scroll to Top ↑](#vehicle-catalog)
 
-## Selective Wheels audit and integrations
+## Актуальная проверка AutoShop
 
-The October 2026 implementation and verification record starts at [docs/audits/site-audit.md](docs/audits/site-audit.md).
-See [Meta specification](docs/audits/meta-specification.md), [UseBasin](docs/audits/usebasin.md),
-[buyer information](docs/audits/warranty-guarantee.md), and [deployment audit](docs/audits/deployment.md).
-
-Forms post to Laravel, which validates, stores and delivers inquiries to the server-configured UseBasin endpoint.
-Set `USEBASIN_FORM_ENDPOINT` using `.env.example`; run `php artisan app:integrations:check` after updating configuration.
-Meta is disabled by default. Configure only this dealership’s Pixel/dataset and server credentials; never expose the CAPI token in frontend code.
-
-Local verification (no production deployment):
-
-```bash
-php artisan test
-npm test
-npm run build
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/Deployment -v
-bash -n deploy deployment/remote.sh
-```
-
-The deployment module requires an explicitly selected clean `main` branch and verified SSH host keys.
-Do not deploy from `dev`. A new non-destructive migration creates `lead_submissions`; migrations must run before serving the updated forms.
-Use `deployment/README.md` for the manual production handoff, backup and recovery prerequisites.
+[Аудит M S Auto Sales от 24.11.2026](docs/MS-AUTO-CHECKLIST-AUDIT-2026-11-24.md) — изменения, результаты проверок CAPI и блокеры перед запуском.

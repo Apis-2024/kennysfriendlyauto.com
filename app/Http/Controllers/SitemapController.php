@@ -11,60 +11,65 @@ final class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
+        $canonical = static fn (string $path): string => 'https://'.config('site.domain').$path;
         $staticUrls = [
             [
-                'loc' => url('/'),
+                'loc' => $canonical('/'),
                 'priority' => '1.0',
                 'changefreq' => 'weekly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/inventory'),
+                'loc' => $canonical('/inventory'),
                 'priority' => '0.9',
                 'changefreq' => 'daily',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/our-team'),
+                'loc' => $canonical('/warranty'),
                 'priority' => '0.7',
                 'changefreq' => 'monthly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/about'),
+                'loc' => $canonical('/guarantee'),
+                'priority' => '0.7',
+                'changefreq' => 'monthly',
+                'lastmod' => now()->toDateString(),
+            ],
+            [
+                'loc' => $canonical('/about'),
                 'priority' => '0.6',
                 'changefreq' => 'monthly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/contact'),
+                'loc' => $canonical('/contact'),
                 'priority' => '0.8',
                 'changefreq' => 'monthly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/privacy-policy'),
+                'loc' => $canonical('/privacy-policy'),
                 'priority' => '0.3',
                 'changefreq' => 'yearly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/cookie-policy'),
+                'loc' => $canonical('/cookie-policy'),
                 'priority' => '0.3',
                 'changefreq' => 'yearly',
                 'lastmod' => now()->toDateString(),
             ],
             [
-                'loc' => url('/terms'),
+                'loc' => $canonical('/terms'),
                 'priority' => '0.3',
                 'changefreq' => 'yearly',
                 'lastmod' => now()->toDateString(),
             ],
         ];
 
-        foreach (['/warranty', '/guarantee', '/nationwide-delivery'] as $path) {
-            $staticUrls[] = ['loc' => url($path), 'priority' => '0.6', 'changefreq' => 'monthly', 'lastmod' => now()->toDateString()];
-        }
+        $staticUrls[] = ['loc' => $canonical('/our-team'), 'priority' => '0.6', 'changefreq' => 'monthly', 'lastmod' => now()->toDateString()];
 
         $vehicles = Vehicle::query()
             ->where('is_active', true)
@@ -75,6 +80,7 @@ final class SitemapController extends Controller
         $xml = view('sitemap', [
             'staticUrls' => $staticUrls,
             'vehicles' => $vehicles,
+            'canonicalOrigin' => $canonical(''),
         ])->render();
 
         return response($xml, 200)

@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Lead;
 use App\Models\LeadSubmission;
 use App\Models\Vehicle;
 use App\Models\VehicleMake;
 use App\Models\VehicleModel;
+use App\Support\ContactLeadSource;
 use App\Support\PrivacyConsent;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Factory;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -22,7 +25,7 @@ final class LeadSubmissionTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const ENDPOINT = 'https://usebasin.com/f/576863b9473a';
+    private const ENDPOINT = 'https://usebasin.com/f/000000000000';
 
     protected function setUp(): void
     {
@@ -47,17 +50,16 @@ final class LeadSubmissionTest extends TestCase
             ['/inventory/'.$vehicle->slug.'/inquiry', [], 'vehicle_inquiry'],
             ['/contact', ['subject' => 'Return policy question'], 'return_inquiry'],
             ['/contact', ['subject' => 'Guarantee question', 'vehicle_reference' => 'SW002'], 'return_inquiry'],
-            ['/trade-in', ['make' => 'Ford', 'model' => 'Focus', 'year' => 2020, 'mileage' => 55000], 'trade_in'],
         ] as [$path, $extra, $type]) {
             $data = [...$this->data(), ...$extra];
             $this->from('/contact')->post($path, $data)->assertRedirect('/contact')->assertSessionHasNoErrors()->assertSessionHas('success');
             Http::assertSent(fn ($r) => $r->url() === self::ENDPOINT && $r['form_type'] === $type && $r['event_id'] === $data['submission_id'] && ! isset($r['_token'], $r['website']));
             $this->assertSame($data['submission_id'], session('meta_event.event_id'));
         }
-        Http::assertSentCount(8);
-        $this->assertDatabaseCount('leads', 8);
-        $this->assertDatabaseCount('lead_submissions', 8);
-        $this->assertSame(8, LeadSubmission::query()->where('status', 'accepted')->count());
+        Http::assertSentCount(7);
+        $this->assertDatabaseCount('leads', 7);
+        $this->assertDatabaseCount('lead_submissions', 7);
+        $this->assertSame(7, LeadSubmission::query()->where('status', 'accepted')->count());
     }
 
     public function test_duplicate_submission_uses_one_lead_provider_call_notification_and_event_id(): void
@@ -83,7 +85,7 @@ final class LeadSubmissionTest extends TestCase
         $this->from('/contact')->post('/contact', $data)->assertSessionHasErrors('submission')->assertSessionMissing('meta_event');
         $this->assertSame('Sam', session('_old_input.first_name'));
         $this->assertDatabaseCount('leads', 1);
-        Mail::assertNothingQueued();
+        Mail::assertNothingOutgoing();
         $this->post('/contact', $data)->assertSessionHasNoErrors()->assertSessionHas('success');
         Http::assertSentCount(2);
         $this->assertDatabaseCount('leads', 1);
@@ -101,7 +103,7 @@ final class LeadSubmissionTest extends TestCase
             $this->assertDatabaseHas('lead_submissions', ['submission_id' => $data['submission_id'], 'status' => 'unknown']);
         }
         Http::assertSentCount(1);
-        Mail::assertNothingQueued();
+        Mail::assertNothingOutgoing();
     }
 
     public function test_spam_invalid_and_concurrent_requests_do_not_reach_basin(): void
@@ -181,9 +183,63 @@ final class LeadSubmissionTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_email_language_and_us_phone_are_required_before_delivery(): void
+    {
+        foreach ([['email' => ''], ['preferred_contact_language' => ''], ['preferred_contact_language' => 'unknown'], ['phone' => '+44 20 7946 0123']] as $invalid) {
+            $field = array_key_first($invalid);
+            $this->post('/contact', [...$this->data(), ...$invalid])->assertSessionHasErrors($field);
+        }
+        Http::assertNothingSent();
+        $this->assertDatabaseCount('leads', 0);
+    }
+
+    public function test_all_contact_modal_sources_pass_validation_and_match_frontend_contract(): void
+    {
+        $vueFiles = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(resource_path('js')));
+        $discoveredSources = [];
+
+        foreach ($vueFiles as $file) {
+            if (! $file->isFile() || $file->getExtension() !== 'vue') {
+                continue;
+            }
+            $contents = (string) file_get_contents($file->getPathname());
+            if (preg_match_all("/source\s*:\s*['\"]([a-z0-9_]+)['\"]/i", $contents, $matches)) {
+                foreach ($matches[1] as $match) {
+                    $discoveredSources[$match] = true;
+                }
+            }
+        }
+
+        $this->assertNotEmpty($discoveredSources);
+        $jsContract = (string) file_get_contents(resource_path('js/Support/contactLeadSources.js'));
+
+        foreach (array_keys($discoveredSources) as $uiSource) {
+            $this->assertContains($uiSource, ContactLeadSource::values(), "Vue source '{$uiSource}' is missing from ContactLeadSource::ALLOWED");
+            $this->assertStringContainsString("'{$uiSource}'", $jsContract, "Vue source '{$uiSource}' is missing from contactLeadSources.js");
+        }
+
+        $this->withoutMiddleware(ThrottleRequests::class);
+
+        foreach (ContactLeadSource::values() as $source) {
+            $data = [...$this->data(), 'source' => $source];
+            $this->from('/')->post('/contact', $data)
+                ->assertRedirect('/')
+                ->assertSessionHasNoErrors()
+                ->assertSessionHas('success');
+
+            $lead = Lead::query()->latest('id')->firstOrFail();
+            $this->assertSame($source, $lead->source);
+            $this->assertArrayNotHasKey('vin', $lead->payload ?? []);
+            Http::assertSent(fn ($r) => $r->url() === self::ENDPOINT && $r['source'] === $source && $r['event_id'] === $data['submission_id']);
+        }
+
+        $this->post('/contact', [...$this->data(), 'source' => 'unapproved_custom_source'])
+            ->assertSessionHasErrors('source');
+    }
+
     private function data(): array
     {
-        return ['submission_id' => (string) Str::uuid(), 'preferred_contact_language' => 'English', 'website' => '', 'first_name' => 'Sam', 'last_name' => 'Shopper', 'email' => 'sam@example.test', 'phone' => '8145550100'];
+        return ['submission_id' => (string) Str::uuid(), 'website' => '', 'preferred_contact_language' => 'English', 'first_name' => 'Sam', 'last_name' => 'Shopper', 'email' => 'sam@example.test', 'phone' => '8145550100'];
     }
 
     private function vehicle(): Vehicle

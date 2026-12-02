@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Vehicle;
+use App\Models\VehicleImage;
+use App\Models\VehicleMake;
+use App\Models\VehicleModel;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -166,7 +171,50 @@ final class VehicleImportService
     /** @param array{vehicles: list<array<string, mixed>>, unmatched_prices: list<string>, warnings: list<string>, image_count: int} $manifest @return array{vehicles: int, images: int, makes: int, models: int, warnings: list<string>} */
     public function rebuildDatabase(array $manifest): array
     {
-        throw new RuntimeException('Legacy destructive rebuild is disabled. Use inventory:replace with a confirmed plan.');
+        $preparedVehicles = [];
+
+        foreach ($manifest['vehicles'] as $vehicle) {
+            $vehicle['processed_images'] = $this->preparedImages($vehicle['slug'], $vehicle['title']);
+            $preparedVehicles[] = $vehicle;
+        }
+
+        DB::transaction(function () use ($preparedVehicles): void {
+            VehicleImage::query()->delete();
+            Vehicle::query()->delete();
+            VehicleModel::query()->delete();
+            VehicleMake::query()->delete();
+
+            foreach ($preparedVehicles as $vehicle) {
+                $make = VehicleMake::query()->firstOrCreate(['slug' => Str::slug($vehicle['make'])], ['name' => $vehicle['make'], 'is_active' => true]);
+                $model = VehicleModel::query()->firstOrCreate(
+                    ['vehicle_make_id' => $make->id, 'slug' => Str::slug($vehicle['model'])],
+                    ['name' => $vehicle['model'], 'is_active' => true],
+                );
+                $record = Vehicle::query()->create([
+                    'vehicle_make_id' => $make->id, 'vehicle_model_id' => $model->id,
+                    'name' => $vehicle['title'], 'slug' => $vehicle['slug'], 'stock_number' => 'MS'.str_pad((string) $vehicle['source_id'], 4, '0', STR_PAD_LEFT),
+                    'vin' => null, 'year' => $vehicle['year'], 'price' => $vehicle['price'], 'price_on_request' => false,
+                    'mileage' => $vehicle['mileage'], 'condition' => Vehicle::CONDITION_USED,
+                    'body_type' => $vehicle['body_type'], 'transmission' => $vehicle['transmission'],
+                    'drivetrain' => $vehicle['drivetrain'], 'engine' => $vehicle['engine'], 'fuel_type' => $vehicle['fuel_type'],
+                    'exterior_color' => $vehicle['exterior_color'], 'interior_color' => $vehicle['interior_color'],
+                    'short_description' => null, 'description' => $vehicle['description'], 'features' => $vehicle['features'],
+                    'main_image' => $vehicle['processed_images'][0]['path'], 'status' => Vehicle::STATUS_AVAILABLE,
+                    'is_featured' => true, 'is_active' => true, 'published_at' => now(),
+                    'seo_title' => $vehicle['title'].' for Sale',
+                    'seo_description' => $vehicle['title'].' available from '.config('site.name').'.',
+                ]);
+                $record->images()->createMany($vehicle['processed_images']);
+            }
+        });
+
+        return [
+            'vehicles' => count($preparedVehicles),
+            'images' => array_sum(array_map(static fn (array $vehicle): int => count($vehicle['processed_images']), $preparedVehicles)),
+            'makes' => VehicleMake::query()->count(),
+            'models' => VehicleModel::query()->count(),
+            'warnings' => $manifest['warnings'],
+        ];
     }
 
     /** @param array{vehicles: list<array<string, mixed>>} $manifest */

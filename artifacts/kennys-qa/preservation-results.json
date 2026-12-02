@@ -1,7 +1,0 @@
-{
-  "critical_files": 36,
-  "changed": [],
-  "protected_files": 5694,
-  "protected_changed": [],
-  "form_submission_and_phone_mask_logic": "unchanged; TradeInForm adds shared identity binding only"
-}

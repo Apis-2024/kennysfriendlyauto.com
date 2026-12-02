@@ -9,13 +9,13 @@ export const configureMetaPixel = (tracking = {}) => {
 
 export const isMetaPixelReady = () => typeof window !== 'undefined'
     && configuredPixelId !== null
-    && window.__msmMetaPixelId === configuredPixelId
+    && window.__msAutoMetaPixelId === configuredPixelId
     && typeof window.fbq === 'function';
 
 export const initializeMetaPixel = (tracking = {}) => {
     configureMetaPixel(tracking);
     if (!configuredPixelId || !hasMarketingConsent() || typeof window === 'undefined') return false;
-    if (window.__msmMetaPixelId === configuredPixelId && typeof window.fbq === 'function') {
+    if (window.__msAutoMetaPixelId === configuredPixelId && typeof window.fbq === 'function') {
         window.fbq('consent', 'grant');
         window.dispatchEvent(new CustomEvent('meta-pixel-ready'));
         return true;
@@ -36,7 +36,7 @@ export const initializeMetaPixel = (tracking = {}) => {
     }
     window.fbq('consent', 'grant');
     window.fbq('init', configuredPixelId);
-    window.__msmMetaPixelId = configuredPixelId;
+    window.__msAutoMetaPixelId = configuredPixelId;
     window.dispatchEvent(new CustomEvent('meta-pixel-ready'));
     return true;
 };

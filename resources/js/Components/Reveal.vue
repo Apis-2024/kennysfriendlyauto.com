@@ -5,8 +5,10 @@ const element = ref(null);
 let observer;
 
 onMounted(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        element.value?.classList.add('is-visible');
+    if (!element.value) return;
+    const rect = element.value.getBoundingClientRect();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || rect.top <= window.innerHeight * 0.92) {
+        element.value.classList.add('is-visible');
         return;
     }
 
@@ -16,7 +18,7 @@ onMounted(() => {
             observer.disconnect();
         }
     }, { threshold: 0.12 });
-    if (element.value) observer.observe(element.value);
+    observer.observe(element.value);
 });
 
 onBeforeUnmount(() => observer?.disconnect());

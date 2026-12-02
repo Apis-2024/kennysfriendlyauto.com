@@ -29,6 +29,9 @@ defineProps({
         <template v-else-if="name === 'chevron-right'">
             <path d="m9 5 7 7-7 7" />
         </template>
+        <template v-else-if="name === 'chevron-down'">
+            <path d="m6 9 6 6 6-6" />
+        </template>
         <template v-else-if="name === 'phone'">
             <path d="M6.7 3.8 9.3 3l2 4.8-2.2 1.6a15.5 15.5 0 0 0 5.5 5.5l1.6-2.2 4.8 2-.8 2.6a2 2 0 0 1-2 1.4C10.7 18.7 5.3 13.3 5.3 5.8a2 2 0 0 1 1.4-2Z" />
         </template>
@@ -64,6 +67,32 @@ defineProps({
         <template v-else-if="name === 'search'">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m15.5 15.5 5 5" />
+        </template>
+        <template v-else-if="name === 'shield'">
+            <path d="M12 3 4.5 6v5.8c0 5 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.2 7.5-10.2V6L12 3Z" />
+            <path d="m9 12 2 2 4-4" />
+        </template>
+        <template v-else-if="name === 'check'">
+            <path d="M20 6 9 17l-5-5" />
+        </template>
+        <template v-else-if="name === 'clock'">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+        </template>
+        <template v-else-if="name === 'gauge'">
+            <path d="M4.8 18a9 9 0 1 1 14.4 0" />
+            <path d="m12 13 4-4" />
+            <circle cx="12" cy="13" r="1.3" />
+        </template>
+        <template v-else-if="name === 'tag'">
+            <path d="M12.6 3.5H5.5v7.1l8.4 8.4a1.5 1.5 0 0 0 2.1 0l5-5a1.5 1.5 0 0 0 0-2.1l-8.4-8.4Z" />
+            <circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
+        </template>
+        <template v-else-if="name === 'close'">
+            <path d="M18 6 6 18M6 6l12 12" />
+        </template>
+        <template v-else-if="name === 'menu'">
+            <path d="M4 7h16M4 12h16M4 17h11" />
         </template>
     </svg>
 </template>

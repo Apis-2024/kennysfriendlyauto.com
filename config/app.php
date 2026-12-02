@@ -1,7 +1,5 @@
 <?php
 
-use App\Support\PublicBrand;
-
 return [
 
     /*
@@ -15,7 +13,7 @@ return [
     |
     */
 
-    'name' => PublicBrand::name(env('APP_NAME', "Kenny's Friendly Services")),
+    'name' => env('APP_NAME', env('SITE_PUBLIC_NAME', "Kenny's Friendly Auto")),
 
     /*
     |--------------------------------------------------------------------------
